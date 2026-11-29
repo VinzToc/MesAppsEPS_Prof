@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.34.4",
+  "date": "2026-11-29",
+  "items": [
+   "Nouvelle application GroupRun Prof : suivi des courses d'une classe ou d'un groupe (projets de course, groupes avec objectifs de vitesse et de durée, une tuile par coureur), enregistrée dans la feuille « grouprun »."
+  ]
+ },
+ {
   "v": "1.34.3",
   "date": "2026-11-28",
   "items": [
