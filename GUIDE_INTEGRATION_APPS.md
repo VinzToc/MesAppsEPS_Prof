@@ -67,3 +67,9 @@ Les collègues créent leurs applis avec la **FabrikApplis EPS** (https://vinzto
 
 ## Sexe des élèves (eps-core.js v2.7)
 Le portail lit la colonne « Sexe » (Masculin / Féminin) du CSV Pronote et la range en `sexe` (`'F'` ou `'M'`) sur la fiche élève. `EPS.getExt(appId)` renvoie ce champ `sexe` pour chaque élève (à utiliser pour les barèmes filles/garçons). `EPS.normSex(valeur)` normalise une valeur libre. La feuille « Élèves » de l'export XLSX contient une colonne « Sexe ». Un réimport sans colonne Sexe ne vide pas un sexe déjà connu.
+
+## Carte « Installer l'appli sur cet appareil » (footer.js)
+`footer.js` affiche, tant que l'appli n'est pas installée, la carte d'installation (même présentation que CreaTournoi) : bouton « Installer » sur Chrome / Edge / Android, rappel « Partager → Sur l'écran d'accueil » sur iPhone / iPad, « Plus tard » = masquée 7 jours pour cette appli. Nom et icône sont lus dans le manifeste (`short_name`, icône 192 px) : rien à coder dans l'appli.
+- L'appli doit être installable : `manifest.webmanifest` (avec `short_name` et une icône 192) + service worker, et `footer.js` dans la liste du `sw.js`.
+- `<div id="eps-install-ancre"></div>` place la carte à cet endroit ; sinon elle flotte en bas de l'écran (au-dessus d'une barre d'onglets fixe).
+- `data-install="non"` sur la balise du footer désactive la carte (appli qui a déjà la sienne) ; `data-bandeau="non"` affiche la carte sans le bandeau VinZ Neuron.
