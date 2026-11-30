@@ -1,6 +1,6 @@
 {
- "name": "Mes Apps",
- "short_name": "Mes Apps",
+ "name": "MesAppsEPS Prof",
+ "short_name": "MesAppsEPS Prof",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

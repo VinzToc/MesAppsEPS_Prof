@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.34.7",
+  "date": "2026-11-30",
+  "items": [
+   "Le portail « Mes Apps EPS » devient « MesAppsEPS Prof » : nouveau nom et nouvelle icône (réinstalle l'appli pour voir l'icône)."
+  ]
+ },
+ {
   "v": "1.34.6",
   "date": "2026-11-30",
   "items": [

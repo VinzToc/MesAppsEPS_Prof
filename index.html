@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mes Apps EPS</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14151a">
+<title>MesAppsEPS Prof</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14151a">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-maskable-192.png">
 <style>
 :root{--bg:#0a1428;--tx:#eef3ff;--mut:rgba(238,243,255,.62);--glass:rgba(255,255,255,.07);--bd:rgba(255,255,255,.15);--c1:#ff8a1f;--c2:#2f9bff;--g1:rgba(255,138,31,.20);--g2:rgba(47,155,255,.22);--onc:#fff;--c3:#ffd27a;--nav:linear-gradient(135deg,#2f9bff,#0a4fd0);--ok:#6ff0a0;--ko:#ff8f8f}
@@ -120,7 +120,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 @media(max-width:520px){.cat .ct .tile{width:92px;padding:12px 6px 10px}.cat .ct .tile small,.cat .ct .tile .au{display:none}.cat .ct .tile .ic img{width:48px;height:48px}.cat .ct .tile b{font-size:.74rem}.cat .ct .tile .badge{font-size:.5rem;white-space:nowrap;padding:2px 5px}.cat{padding:0 7px 0 8px}.cat .ct{gap:8px}}
 .bkb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(255,176,32,.14);border:1.5px solid rgba(255,176,32,.55);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:700;font-size:1rem;color:#ffe08a}.bkb[hidden]{display:none}.bkm{margin-top:10px;font-weight:700;font-size:.95rem;min-height:1.2em}
 </style></head><body>
-<header><img src="icons/logo.png" alt="Logo"><div><h1>Mes Apps <span>EPS</span></h1><p>La boîte à outils numériques du prof d'EPS</p></div></header>
+<header><img src="icons/logo.png" alt="Logo"><div><h1>MesAppsEPS <span>Prof</span></h1><p>La boîte à outils numériques du prof d'EPS</p></div></header>
 <main>
 <section id="t1" class="tab act">
  <div id="bkb" class="bkb" hidden><span id="bkt"></span><button class="btn b" id="bkn">💾 Sauvegarder maintenant</button></div>
@@ -130,7 +130,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
   <label class="rgpd" style="display:flex;gap:8px;align-items:center;margin:6px 2px"><input type="checkbox" id="gcb"> Le prochain CSV est un <b>groupe d’enseignement</b> (1re / Tle) : les élèves gardent leur classe et rejoignent le groupe</label>
   <div id="msg"></div></div>
   <div><h2>📤 Fichiers des élèves</h2>
-  <label class="drop" id="dropE"><span>Fichiers .xlsx des applis « Applis EPS Élèves »</span><span class="btn b">📂 Choisir</span><input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label>
+  <label class="drop" id="dropE"><span>Fichiers .xlsx des applis « MesAppsEPS Élève »</span><span class="btn b">📂 Choisir</span><input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label>
   <div id="msgE"></div></div></div>
   <div id="info"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
@@ -141,7 +141,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
   <div id="aup" class="rgpd" style="margin-top:12px"></div><div id="bkm" class="bkm"></div><div id="stp" class="rgpd"></div></div>
  <div class="card"><h2>🧰 Applis pour le prof</h2><div class="grid" id="apps"></div></div>
  <div class="card"><h2>🎒 Applis pour les élèves</h2>
-  <p class="rgpd" style="margin:0 0 12px;opacity:.85">Portail séparé « Applis EPS Élèves » : il ne contient que les applications des élèves, jamais celles du professeur. Les élèves s'y identifient eux-mêmes (nom, prénom, classe) sans accès à votre liste.</p>
+  <p class="rgpd" style="margin:0 0 12px;opacity:.85">Portail séparé « MesAppsEPS Élève » : il ne contient que les applications des élèves, jamais celles du professeur. Les élèves s'y identifient eux-mêmes (nom, prénom, classe) sans accès à votre liste.</p>
   <div class="row" style="margin:0 0 14px"><button class="btn b" id="qrb">▦ QR code</button><button class="btn" id="lkb">🔗 Copier le lien</button><a class="btn r" id="opb" target="_blank" rel="noopener" style="text-decoration:none">↗ Ouvrir le portail</a></div>
   <div class="grid" id="appsE"></div></div>
  <div class="card" id="fbc"><a class="fab" id="fbo" target="_blank" rel="noopener"><img src="icons/icon-192-Fabrique.png" alt="" width="132" height="132"><b>Créez votre appli ici !</b></a></div>
@@ -168,7 +168,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 <div id="nvm" class="ov" hidden><div class="fc nvc"><button id="nvx" aria-label="Fermer" class="xb">✕</button>
  <h3>✨ Nouveautés</h3><div id="nvb"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn b" id="nvo">J'ai compris</button></div></div></div>
 <div id="qrm" class="ov" hidden><div class="fc qc"><button id="qx" aria-label="Fermer" class="xb">✕</button>
- <h2 style="margin:0 0 4px">▦ Portail élèves</h2><p class="rgpd" style="margin:0 0 10px">Affichez ce QR code au tableau ou imprimez-le : les élèves le scannent pour ouvrir « Applis EPS Élèves ».</p>
+ <h2 style="margin:0 0 4px">▦ Portail élèves</h2><p class="rgpd" style="margin:0 0 10px">Affichez ce QR code au tableau ou imprimez-le : les élèves le scannent pour ouvrir « MesAppsEPS Élève ».</p>
  <div id="qrc" class="qrbox"></div><p id="qru" class="qru"></p><p id="qrmsg" class="rgpd" style="min-height:1.2em"></p>
  <div class="row" style="justify-content:center"><button class="btn b" id="qrd">⬇ Télécharger (PNG)</button><button class="btn" id="qrl">🔗 Copier le lien</button><button class="btn r" id="qrs" hidden>↗ Partager</button></div></div></div>
 <div id="fiche" hidden><div class="fc"><button id="fx" aria-label="Fermer">✕</button><div id="fbody"></div></div></div>
@@ -353,11 +353,11 @@ function qrCanvas(text,size){const q=qrcode(0,'M');q.addData(text);q.make();cons
  c.width=c.height=w;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,w);g.fillStyle='#14151a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px);return c}
 async function copier(msg){try{await navigator.clipboard.writeText(PORTAIL_ELEVES);msg.textContent='✅ Lien copié.'}catch(e){msg.textContent='Copiez le lien affiché ci-dessus.'}}
 $('#lkb').onclick=()=>{$('#qrm').hidden=false;$('#qrb').onclick();copier($('#qrmsg'))};
-$('#qrb').onclick=()=>{const im=new Image();im.alt='QR code du portail Applis EPS Élèves';im.src='icons/QRCode_Applis_EPS_Eleves.png';
+$('#qrb').onclick=()=>{const im=new Image();im.alt='QR code du portail MesAppsEPS Élève';im.src='icons/QRCode_Applis_EPS_Eleves.png';
  im.onerror=()=>{try{$('#qrc').replaceChildren(qrCanvas(PORTAIL_ELEVES,520))}catch(e){$('#qrc').textContent='QR code indisponible : ajoutez icons/QRCode_Applis_EPS_Eleves.png'}};
  $('#qrc').replaceChildren(im);$('#qru').textContent=PORTAIL_ELEVES;$('#qrmsg').textContent='';$('#qrs').hidden=!navigator.share;$('#qrm').hidden=false};
 $('#qrl').onclick=()=>copier($('#qrmsg'));
-$('#qrs').onclick=()=>navigator.share({title:'Applis EPS Élèves',url:PORTAIL_ELEVES}).catch(()=>{});
+$('#qrs').onclick=()=>navigator.share({title:'MesAppsEPS Élève',url:PORTAIL_ELEVES}).catch(()=>{});
 $('#qrd').onclick=()=>{const im=$('#qrc img');if(im&&im.complete&&im.naturalWidth){const a=document.createElement('a');a.href=im.src;a.download='QR_Applis_EPS_Eleves.png';document.body.appendChild(a);a.click();a.remove()}else if($('#qrc canvas'))$('#qrc canvas').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR_Applis_EPS_Eleves.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
 $('#qx').onclick=()=>$('#qrm').hidden=true;$('#qrm').onclick=e=>{if(e.target.id==='qrm')$('#qrm').hidden=true};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
@@ -374,7 +374,7 @@ async function bkEmpreinte(){const o=await bkObjet();const t=JSON.stringify([o.e
 async function bkSauver(){const m=$('#bkm');try{const o=await bkObjet(),ls=o.stockage;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='Mes_Apps_EPS_sauvegarde_'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
  try{localStorage.setItem(BK_KEY,Date.now());localStorage.setItem('EPS_BK_FP',await bkEmpreinte())}catch(e){}bkBanner();m.style.color='#6ff0a0';m.textContent=`✅ Sauvegarde lancée : ${o.eleves.length} élève(s) et ${Object.keys(ls).length} jeu(x) de données d’applications (carnets, grilles…).`;toast('✅ Sauvegarde complète téléchargée')}catch(x){m.style.color='#ff8f8f';m.textContent='❌ '+x.message}}
-async function bkRestaurer(f){const m=$('#bkm');try{const o=JSON.parse(await f.text());if(!o||o.format!=='MesAppsEPS-sauvegarde-complete'||!Array.isArray(o.eleves))throw new Error('Ce fichier n’est pas une sauvegarde complète de Mes Apps EPS.');
+async function bkRestaurer(f){const m=$('#bkm');try{const o=JSON.parse(await f.text());if(!o||o.format!=='MesAppsEPS-sauvegarde-complete'||!Array.isArray(o.eleves))throw new Error('Ce fichier n’est pas une sauvegarde complète de MesAppsEPS Prof.');
  const nk=Object.keys(o.stockage||{}).length;if(!confirm(`Restaurer la sauvegarde du ${new Date(o.date).toLocaleString('fr-FR')} ?\n\n${o.eleves.length} élève(s) et ${nk} jeu(x) de données d’applications.\nLes données actuelles de cet appareil seront REMPLACÉES.`))return;
  await EPS.restaurerEleves(o.eleves,o.meta);for(const k in o.stockage||{}){if(!BK_EXC.test(k))try{localStorage.setItem(k,o.stockage[k])}catch(e){}}
  await refresh();bkBanner();m.style.color='#6ff0a0';m.textContent=`✅ Sauvegarde restaurée : ${o.eleves.length} élève(s), ${nk} jeu(x) de données d’applications.`;toast('✅ Sauvegarde restaurée')}catch(x){m.style.color='#ff8f8f';m.textContent='❌ '+x.message}}

@@ -1,4 +1,4 @@
-// Adresse du portail « Applis EPS Élèves » (à partager avec les élèves par lien ou QR code). Terminer par « / ».
+// Adresse du portail « MesAppsEPS Élève » (à partager avec les élèves par lien ou QR code). Terminer par « / ».
 const PORTAIL_ELEVES="https://vinztoc.github.io/Applis_EPS_Eleves/";
 
 // Adresse de la Fabrique EPS (création d'applis ; les applis proposées par les collègues apparaissent dans « Applis pour le prof » ou « Applis pour les élèves »). Terminer par « / ».
