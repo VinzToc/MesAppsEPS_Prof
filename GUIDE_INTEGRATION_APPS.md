@@ -27,13 +27,13 @@ Principe : toutes les applications hébergées sous `https://vinztoc.github.io/�
 
 | | Applis pour le prof | Applis pour les élèves |
 |---|---|---|
-| Portail | MesAppsEPS Prof (`Mes_Apps_EPS`) | MesAppsEPS Élève (`Applis_EPS_Eleves`), partagé aux élèves par lien ou QR code |
+| Portail | MesAppsEPS Prof (`MesAppsEPS_Prof`) | MesAppsEPS Élève (`MesAppsEPS_Eleve`), partagé aux élèves par lien ou QR code |
 | Catalogue | `apps.json` du portail prof | `apps.json` du portail élèves |
 | Élèves | liste Pronote importée dans le portail (`EPS.all()`, `EPS.addLigne`…) | identification manuelle : nom, prénom, classe, ou rien (`ELEVE`, `eleve-core.js`) |
 | Base locale | `MesAppsEPS` | `EPSEleves` (distincte) |
 
-**Ajouter une application prof** : une ligne dans `apps.json` de `Mes_Apps_EPS` (voir plus haut).
-**Ajouter une application élève** : une ligne dans `apps.json` de `Applis_EPS_Eleves` (`id`, `nom`, `url`, `icon` relatif à ce dépôt, `emoji`, `categorie`). Elle apparaît aussi dans la zone « Applis pour les élèves » du portail prof, qui lit ce catalogue.
+**Ajouter une application prof** : une ligne dans `apps.json` de `MesAppsEPS_Prof` (voir plus haut).
+**Ajouter une application élève** : une ligne dans `apps.json` de `MesAppsEPS_Eleve` (`id`, `nom`, `url`, `icon` relatif à ce dépôt, `emoji`, `categorie`). Elle apparaît aussi dans la zone « Applis pour les élèves » du portail prof, qui lit ce catalogue.
 
 ## Dans chaque application élève
 1. Charger `eps-core.js` (v2.2) puis `eleve-core.js` (le second appelle `EPS.useDB('EPSEleves')`). Ne **jamais** importer de liste d'élèves.

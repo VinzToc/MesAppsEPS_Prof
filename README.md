@@ -1,6 +1,6 @@
 # MesAppsEPS Prof
-Déploiement : créer le dépôt `Mes_Apps_EPS`, y déposer tout le contenu de ce dossier, puis Settings → Pages → Branch `main` / root.
-URL : https://vinztoc.github.io/Mes_Apps_EPS/
+Déploiement : créer le dépôt `MesAppsEPS_Prof`, y déposer tout le contenu de ce dossier, puis Settings → Pages → Branch `main` / root.
+URL : https://vinztoc.github.io/MesAppsEPS_Prof/
 
 ## Intégrer une application
 1. Héberger l'app sur le même compte GitHub Pages (même origine `vinztoc.github.io`).
