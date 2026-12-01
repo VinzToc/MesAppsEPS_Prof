@@ -98,3 +98,7 @@ main{max-width:860px;padding:0 16px 40px}
 .form label{display:block;font-weight:700;margin:12px 0}.form input,.form select,.form textarea{display:block;width:100%;margin-top:5px;padding:10px;border-radius:12px;border:1.5px solid var(--bd);font:inherit;background:rgba(0,0,0,.32);color:var(--tx)}
 .form button,.btnlink{display:inline-block;border:0;border-radius:13px;padding:11px 18px;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;font-size:.95rem;background:linear-gradient(135deg,#2f9bff,#0a4fd0);box-shadow:0 6px 18px #0a4fd055}
 .doc a.btnlink{color:#fff}.note{font-size:.85rem;color:var(--mut)}
+
+/* iPhone : 16 px minimum dans les champs pour éviter le zoom automatique de Safari à la saisie */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}

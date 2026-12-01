@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.35.4",
+  "date": "2026-12-01",
+  "items": [
+   "Correctif iPhone : plus de zoom automatique à la saisie dans les champs, et affichage corrigé de la case « groupe d'enseignement » à l'import des élèves."
+  ]
+ },
+ {
   "v": "1.35.3",
   "date": "2026-12-01",
   "items": [
