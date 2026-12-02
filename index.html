@@ -121,26 +121,38 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 .bkb{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:rgba(255,176,32,.14);border:1.5px solid rgba(255,176,32,.55);border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:700;font-size:1rem;color:#ffe08a}.bkb[hidden]{display:none}.bkm{margin-top:10px;font-weight:700;font-size:.95rem;min-height:1.2em}
 
 /* iPhone : 16 px minimum dans les champs (évite le zoom automatique de Safari) */html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{font-size:16px!important}
+.imr{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px dashed var(--c2);border-radius:14px;padding:12px 14px;margin-top:10px;background:rgba(255,255,255,.04);transition:.2s}.imr.on{background:rgba(255,255,255,.12)}
+.imr.red{border-color:rgba(255,90,90,.65);background:rgba(255,60,60,.07)}.imr.red b{color:#ff9a9a}
+.imr .imt{display:flex;flex-direction:column;gap:5px;flex:1 1 260px;min-width:0;font-size:.86rem;line-height:1.4}.imr .imt span{opacity:.88}.imr .btn{flex:none;padding:8px 14px;font-size:.84rem;cursor:pointer}
+.imr .chk{display:flex;gap:8px;align-items:flex-start;margin-top:4px;font-size:.82rem}.imr .chk input{margin-top:3px;flex:none;width:auto;display:inline-block}
+.imr.red .btn{background:linear-gradient(180deg,#ff6b6b,#c62828);color:#fff;border-color:transparent}
+.imh{margin:18px 0 0;font-size:.95rem;color:var(--c1)}
+#msg,#msgE{font-size:.9rem}#msg:not(:empty),#msgE:not(:empty){padding:8px 11px;margin-top:8px}
+@media(max-width:620px){.imr .btn{width:100%;text-align:center}}
 </style></head><body>
 <header><img src="icons/logo.png" alt="Logo"><div><h1>MesAppsEPS <span>Prof</span></h1><p>La boîte à outils numériques du prof d'EPS</p></div></header>
 <main>
 <section id="t1" class="tab act">
  <div id="bkb" class="bkb" hidden><span id="bkt"></span><button class="btn b" id="bkn">💾 Sauvegarder maintenant</button></div>
- <div class="card"><div class="imp">
-  <div><h2>📥 Import des élèves</h2>
-  <label class="drop" id="drop"><span>CSV Pronote, fichier compilé .xlsx ou sauvegarde complète .json</span><span class="btn b">📂 Choisir</span><input id="file" type="file" accept=".csv,.xlsx,.json,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label>
-  <label class="rgpd" style="display:flex;gap:8px;align-items:flex-start;margin:6px 2px"><input type="checkbox" id="gcb" style="margin-top:3px;flex:none;width:auto;display:inline-block"><span>Le prochain CSV est un <b>groupe d’enseignement</b> (1re / Tle) : les élèves gardent leur classe et rejoignent le groupe</span></label>
-  <div id="msg"></div></div>
-  <div><h2>📤 Fichiers des élèves</h2>
-  <label class="drop" id="dropE"><span>Fichiers .xlsx des applis « MesAppsEPS Élève »</span><span class="btn b">📂 Choisir</span><input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label>
-  <div id="msgE"></div></div></div>
+ <div class="card" id="bkc"><h2>📥 Imports et sauvegarde</h2>
+  <div class="imr" id="drop"><div class="imt"><b>📋 Liste des élèves issue de Pronote</b><span>Fichier <b>.csv</b> : ajoute les nouveaux élèves et met à jour les existants, sans rien supprimer.</span>
+   <label class="chk"><input type="checkbox" id="gcb"><span>N’oubliez pas de cocher cette case si votre liste est un <b>groupe d’enseignement</b> (1re / Tle) : les élèves gardent leur classe et rejoignent le groupe.</span></label></div>
+   <label class="btn b">📂 Choisir<input id="file" type="file" accept=".csv,text/csv" hidden></label></div>
+  <div class="imr" id="dropX"><div class="imt"><b>📊 Fichier compilé MesAppsEPS</b><span>Fichier <b>.xlsx</b> exporté depuis le portail : met à jour le portail avec les données des applications (inscriptions, évaluations, suivi…).</span></div>
+   <label class="btn b">📂 Choisir<input id="filex" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label></div>
+  <div id="msg"></div>
+  <div class="imr" id="dropE"><div class="imt"><b>📤 Fichiers des élèves</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
+   <label class="btn b">📂 Choisir<input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label></div>
+  <div id="msgE"></div>
+  <div class="imr red"><div class="imt"><b>⬆ Restaurer une sauvegarde</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
+   <label class="btn r">📂 Choisir<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
   <div id="info"></div>
+  <h3 class="imh">💾 Sauvegarde</h3>
+  <div class="imr"><div class="imt"><b>⬇ Sauvegarder tout</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
+   <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
+  <div id="aup" class="rgpd" style="margin-top:12px"></div><div id="bkm" class="bkm"></div><div id="stp" class="rgpd"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
  </div>
- <div class="card" id="bkc"><h2>💾 Sauvegarde complète</h2>
-  <p class="rgpd" style="margin-top:0">Un seul fichier <b>.json</b> regroupe la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. Pour changer d'appareil ou après un effacement du navigateur : « Restaurer » remet tout en place d'un seul geste.</p>
-  <div class="row"><button class="btn b" id="bks">⬇ Sauvegarder tout</button><label class="btn r" style="cursor:pointer">⬆ Restaurer une sauvegarde<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
-  <div id="aup" class="rgpd" style="margin-top:12px"></div><div id="bkm" class="bkm"></div><div id="stp" class="rgpd"></div></div>
  <div class="card"><h2>🧰 Applis pour le prof</h2><div class="grid" id="apps"></div></div>
  <div class="card"><h2>🎒 Applis pour les élèves</h2>
   <p class="rgpd" style="margin:0 0 12px;opacity:.85">Portail séparé « MesAppsEPS Élève » : il ne contient que les applications des élèves, jamais celles du professeur. Les élèves s'y identifient eux-mêmes (nom, prénom, classe) sans accès à votre liste.</p>
@@ -300,7 +312,7 @@ function choixGroupe(a,force){return new Promise(res=>{const o=$('#grm');$('#grn
  $('#grs').hidden=force&&a.classes.length<2;const fin=v=>{o.hidden=true;res(v)};
  $('#gro').onclick=()=>{const v=$('#grn').value.trim();if(!v){$('#grn').focus();return}fin({groupe:v})};
  $('#grs').onclick=()=>fin({});$('#grc').onclick=()=>fin(null);$('#grx').onclick=()=>fin(null);o.hidden=false;$('#grn').focus()})}
-async function imp(f){const m=$('#msg');$('#bkm').textContent='';if(/\.json$/i.test(f.name))return bkRestaurer(f);const gf=$('#gcb').checked;$('#gcb').checked=false;let opt={};
+async function imp(f){const m=$('#msg');$('#bkm').textContent='';if(/\.json$/i.test(f.name)){m.style.color='#ffd27f';m.textContent='Ce fichier .json est une sauvegarde : utilisez le bouton rouge « Restaurer une sauvegarde » (elle remplace toutes les données).';return}const gf=$('#gcb').checked;$('#gcb').checked=false;let opt={};
  if(!/\.xlsx$/i.test(f.name)){try{const a=await EPS.analyserCSV(f);let cl;const ann=()=>{m.style.color='#ffd27f';m.textContent='Import annulé.'};
   if(!gf){cl=await choixClasse(a);if(cl===null)return ann();if(cl){opt.classe=cl.nom;opt.classeMode=cl.mode}}
   const nc=cl?(cl.mode==='tous'?1:new Set([...a.classes.filter(c=>c.nom).map(c=>nrm(c.nom)),nrm(cl.nom)]).size):a.classes.length;
@@ -316,9 +328,9 @@ async function impE(fs){const m=$('#msgE');m.style.color='#6ff0a0';m.innerHTML='
 $('#fileE').onchange=e=>{impE([...e.target.files]);e.target.value=''};
 const drE=$('#dropE');drE.ondragover=e=>{e.preventDefault();drE.classList.add('on')};drE.ondragleave=()=>drE.classList.remove('on');
 drE.ondrop=e=>{e.preventDefault();drE.classList.remove('on');impE([...e.dataTransfer.files])};
-$('#file').onchange=e=>e.target.files[0]&&imp(e.target.files[0]);
-const dr=$('#drop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');
-dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');e.dataTransfer.files[0]&&imp(e.dataTransfer.files[0])};
+$('#file').onchange=$('#filex').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&imp(f)};
+for(const dr of[$('#drop'),$('#dropX')]){dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');
+dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');e.dataTransfer.files[0]&&imp(e.dataTransfer.files[0])}}
 $('#exp').onclick=dl;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4500)}
 $('#clr').onclick=async()=>{if(!L.length&&!confirm('Aucun élève n\'est enregistré. Effacer quand même la base ?'))return;

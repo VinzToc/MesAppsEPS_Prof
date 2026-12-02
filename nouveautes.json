@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.36.0",
+  "date": "2026-12-02",
+  "items": [
+   "Accueil simplifié : une seule zone « Imports et sauvegarde » avec un bouton et une explication par action (liste Pronote .csv, fichier compilé .xlsx, fichiers des élèves, sauvegarde .json).",
+   "Restaurer une sauvegarde (en rouge) est désormais séparé des imports : un fichier .json déposé dans une autre zone n'écrase plus rien."
+  ]
+ },
+ {
   "v": "1.35.7",
   "date": "2026-12-02",
   "items": [
