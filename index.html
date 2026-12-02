@@ -125,7 +125,10 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 .imr.red{border-color:rgba(255,90,90,.65);background:rgba(255,60,60,.07)}.imr.red b{color:#ff9a9a}
 .imr .imt{display:flex;flex-direction:column;gap:5px;flex:1 1 260px;min-width:0;font-size:.86rem;line-height:1.4}.imr .imt span{opacity:.88}.imr .btn{flex:none;padding:8px 14px;font-size:.84rem;cursor:pointer}
 .imr .chk{display:flex;gap:8px;align-items:flex-start;margin-top:4px;font-size:.82rem}.imr .chk input{margin-top:3px;flex:none;width:auto;display:inline-block}
-.imr.red .btn{background:linear-gradient(180deg,#ff6b6b,#c62828);color:#fff;border-color:transparent}
+.imr{--k:#4aa3ff;border:2px dashed var(--k);border-left:6px solid var(--k);background:color-mix(in srgb,var(--k) 9%,transparent)}
+.imr .imt b{color:var(--k)}.imr .btn{background:linear-gradient(180deg,color-mix(in srgb,var(--k) 85%,#fff),color-mix(in srgb,var(--k) 70%,#000));color:#fff;border-color:transparent;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.imr.c-or{--k:#ff9b2f}.imr.c-bl{--k:#4aa3ff}.imr.c-gr{--k:#3fcf6e}.imr.c-rd{--k:#ff5d5d}.imr.c-pu{--k:#b887ff}
+.imr.c-rd .btn{background:linear-gradient(180deg,#ff6b6b,#c62828)}
 .imh{margin:18px 0 0;font-size:.95rem;color:var(--c1)}
 #msg,#msgE{font-size:.9rem}#msg:not(:empty),#msgE:not(:empty){padding:8px 11px;margin-top:8px}
 @media(max-width:620px){.imr .btn{width:100%;text-align:center}}
@@ -135,20 +138,20 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 <section id="t1" class="tab act">
  <div id="bkb" class="bkb" hidden><span id="bkt"></span><button class="btn b" id="bkn">💾 Sauvegarder maintenant</button></div>
  <div class="card" id="bkc"><h2>📥 Imports et sauvegarde</h2>
-  <div class="imr" id="drop"><div class="imt"><b>📋 Liste des élèves issue de Pronote</b><span>Fichier <b>.csv</b> : ajoute les nouveaux élèves et met à jour les existants, sans rien supprimer.</span>
+  <div class="imr c-or" id="drop"><div class="imt"><b>📋 Liste des élèves issue de Pronote</b><span>Fichier <b>.csv</b> : ajoute les nouveaux élèves et met à jour les existants, sans rien supprimer.</span>
    <label class="chk"><input type="checkbox" id="gcb"><span>N’oubliez pas de cocher cette case si votre liste est un <b>groupe d’enseignement</b> (1re / Tle) : les élèves gardent leur classe et rejoignent le groupe.</span></label></div>
    <label class="btn b">📂 Choisir<input id="file" type="file" accept=".csv,text/csv" hidden></label></div>
-  <div class="imr" id="dropX"><div class="imt"><b>📊 Fichier compilé MesAppsEPS</b><span>Fichier <b>.xlsx</b> exporté depuis le portail : met à jour le portail avec les données des applications (inscriptions, évaluations, suivi…).</span></div>
+  <div class="imr c-bl" id="dropX"><div class="imt"><b>📊 Fichier compilé MesAppsEPS</b><span>Fichier <b>.xlsx</b> exporté depuis le portail : met à jour le portail avec les données des applications (inscriptions, évaluations, suivi…).</span></div>
    <label class="btn b">📂 Choisir<input id="filex" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label></div>
   <div id="msg"></div>
-  <div class="imr" id="dropE"><div class="imt"><b>📤 Fichiers des élèves</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
+  <div class="imr c-gr" id="dropE"><div class="imt"><b>📤 Fichiers des élèves</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
    <label class="btn b">📂 Choisir<input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label></div>
   <div id="msgE"></div>
-  <div class="imr red"><div class="imt"><b>⬆ Restaurer une sauvegarde</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
+  <div class="imr c-rd"><div class="imt"><b>⬆ Restaurer une sauvegarde</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
    <label class="btn r">📂 Choisir<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
   <div id="info"></div>
   <h3 class="imh">💾 Sauvegarde</h3>
-  <div class="imr"><div class="imt"><b>⬇ Sauvegarder tout</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
+  <div class="imr c-pu"><div class="imt"><b>⬇ Sauvegarder tout</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
    <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
   <div id="aup" class="rgpd" style="margin-top:12px"></div><div id="bkm" class="bkm"></div><div id="stp" class="rgpd"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
