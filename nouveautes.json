@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.37.1",
+  "date": "2026-12-02",
+  "items": [
+   "Menu du bas : nouvelles icônes uniformisées et titres d'onglets plus grands."
+  ]
+ },
+ {
   "v": "1.37.0",
   "date": "2026-12-02",
   "items": [

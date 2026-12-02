@@ -137,6 +137,9 @@ h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
 #aup{font-size:1rem}#aup b{font-size:1.08rem}#aup .btn{font-size:.9rem}
 #ntm .fc{max-width:480px;border-radius:22px;text-align:center}#ntm h3{margin:4px 0 10px;font-size:1.3rem}#ntm .ntb{line-height:1.5;font-size:1rem;text-align:left}#ntm .ntb div{margin:4px 0}
 #ntm.ok h3{color:#6ff0a0}#ntm.er h3{color:#ff8f8f}#ntm.wa h3{color:#ffd27f}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 8px 8px;font-size:1.08rem;line-height:1.1}
+nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav button.act .ni{transform:translateY(-1px) scale(1.08);stroke-width:2.3}
+@media(max-width:380px){nav button{font-size:.98rem}}
 </style></head><body>
 <header><img src="icons/logo.png" alt="Logo"><div><h1>MesAppsEPS <span>Prof</span></h1><p>La boîte à outils numériques du prof d'EPS</p></div></header>
 <main>
@@ -198,7 +201,7 @@ h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
 <div id="fiche" hidden><div class="fc"><button id="fx" aria-label="Fermer">✕</button><div id="fbody"></div></div></div>
 <div id="eps-bandeau-ancre"></div>
 <p class="ver"><a href="#" onclick="voirNouveautes();return false" title="Voir les nouveautés" style="color:inherit">Version <span id="ver"></span> ✨</a> · données stockées uniquement sur cet appareil</p>
-<nav><button class="act" data-t="t1">🏠 Accueil</button><button data-t="t3">🧩 Les Apps</button><button data-t="t2">👥 Élèves</button></nav>
+<nav><button class="act" data-t="t1"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Accueil</span></button><button data-t="t3"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Les Apps</span></button><button data-t="t2"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Élèves</span></button></nav>
 <script src="version.js"></script>
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
