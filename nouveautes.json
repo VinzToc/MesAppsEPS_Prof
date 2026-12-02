@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.37.0",
+  "date": "2026-12-02",
+  "items": [
+   "Nouvel onglet « Les Apps » : toutes les applications (professeur, élèves) et la Fabrique d'applis y sont regroupées ; l'accueil ne garde que « Imports et sauvegarde ».",
+   "La tuile VinZ Apps est retirée (le lien reste dans le pied de page)."
+  ]
+ },
+ {
   "v": "1.36.2",
   "date": "2026-12-02",
   "items": [

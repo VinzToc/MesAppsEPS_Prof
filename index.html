@@ -161,13 +161,14 @@ h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
   <div id="aup" class="rgpd" style="margin-top:12px"></div><div id="bkm" class="bkm"></div><div id="stp" class="rgpd"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
  </div>
+</section>
+<section id="t3" class="tab">
  <div class="card"><h2>🧰 Applis pour le <span class="kp">prof</span></h2><div class="grid" id="apps"></div></div>
  <div class="card"><h2>🎒 Applis pour les <span class="ke">élèves</span></h2>
   <p class="rgpd" style="margin:0 0 12px;opacity:.85">Portail séparé « MesAppsEPS Élève » : il ne contient que les applications des élèves, jamais celles du professeur. Les élèves s'y identifient eux-mêmes (nom, prénom, classe) sans accès à votre liste.</p>
   <div class="row" style="margin:0 0 14px"><button class="btn b" id="qrb">▦ QR code</button><button class="btn" id="lkb">🔗 Copier le lien</button><a class="btn r" id="opb" target="_blank" rel="noopener" style="text-decoration:none">↗ Ouvrir le portail</a></div>
   <div class="grid" id="appsE"></div></div>
  <div class="card" id="fbc"><a class="fab" id="fbo" target="_blank" rel="noopener"><img src="icons/icon-192-Fabrique.png" alt="" width="132" height="132"><b>Créez votre appli ici !</b></a></div>
- <a class="vzb" id="vzo" target="_blank" rel="noopener"><img src="icons/icon-192-VinZApps.png" alt="" width="48" height="48"><span>D'autres applications sur le portail <b>VinZ Apps</b></span><i>↗</i></a>
 </section>
 <section id="t2" class="tab"><div class="card"><h2>👥 Élèves</h2>
  <div class="row" style="margin:0 0 12px"><select id="fc"><option value="">Toutes les classes</option></select><input id="fs" placeholder="🔍 Rechercher…"><span id="cnt" style="font-weight:700"></span><button class="btn b" id="addb">➕ Ajouter un élève</button><button class="btn danger" id="delb" hidden></button><button class="btn" id="rmg" hidden></button><button class="btn danger" id="delc" hidden></button></div>
@@ -197,7 +198,7 @@ h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
 <div id="fiche" hidden><div class="fc"><button id="fx" aria-label="Fermer">✕</button><div id="fbody"></div></div></div>
 <div id="eps-bandeau-ancre"></div>
 <p class="ver"><a href="#" onclick="voirNouveautes();return false" title="Voir les nouveautés" style="color:inherit">Version <span id="ver"></span> ✨</a> · données stockées uniquement sur cet appareil</p>
-<nav><button class="act" data-t="t1">🏠 Accueil</button><button data-t="t2">👥 Élèves</button></nav>
+<nav><button class="act" data-t="t1">🏠 Accueil</button><button data-t="t3">🧩 Les Apps</button><button data-t="t2">👥 Élèves</button></nav>
 <script src="version.js"></script>
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
@@ -368,7 +369,7 @@ function catalogue(sel,url,fn,cible,vide){const base=new URL(url,location.href).
   sections($(sel),T,a=>tile(a,a._c?location.href:base),vide)})
   .catch(e=>{$(sel).innerHTML=vide?`<p class="rgpd">${vide}</p>`:'<p style="font-weight:700;color:#ff8f8f">⚠ Catalogue indisponible (apps.json absent, mal formé ou portail non joignable hors connexion).</p>'})}
 catalogue('#apps','apps.json',A=>{APPS=A.concat(APPS.filter(x=>!A.some(y=>y.id===x.id)));draw()},'prof');
-$('#vzo').href=VINZAPPS;$('#fbo').href=FABRIQUE;
+$('#fbo').href=FABRIQUE;
 catalogue('#appsE',PORTAIL_ELEVES+'apps.json',A=>{APPS=APPS.concat(A.filter(x=>!APPS.some(y=>y.id===x.id)));draw()},'eleve');
 /* Partage du portail élèves : lien + QR code généré localement (aucun service externe) */
 $('#opb').href=PORTAIL_ELEVES;
