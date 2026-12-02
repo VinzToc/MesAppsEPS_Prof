@@ -1,5 +1,14 @@
 [
  {
+  "v": "1.35.7",
+  "date": "2026-12-02",
+  "items": [
+   "Sauvegardes plus sûres : restaurer une sauvegarde qui ne contient aucun élève ne vide plus la liste actuelle (les élèves présents sont conservés).",
+   "La sauvegarde automatique n'écrit plus de fichier quand aucun élève n'est présent, pour ne jamais écraser une bonne sauvegarde par une liste vide.",
+   "Un avertissement s'affiche si l'on sauvegarde ou restaure un fichier sans élève."
+  ]
+ },
+ {
   "v": "1.35.6",
   "date": "2026-12-01",
   "items": [
