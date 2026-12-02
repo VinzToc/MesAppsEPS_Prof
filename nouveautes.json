@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.36.2",
+  "date": "2026-12-02",
+  "items": [
+   "Les messages d'import, d'export et de sauvegarde s'affichent maintenant dans une fenêtre pop-up.",
+   "Titres plus grands sur toute la page ; « prof » en bleu et « élèves » en vert dans les titres des applis."
+  ]
+ },
+ {
   "v": "1.36.0",
   "date": "2026-12-02",
   "items": [
