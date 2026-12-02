@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.37.2",
+  "date": "2026-12-02",
+  "items": [
+   "MultiConvert : nouvel onglet « Évaluer ». Choisissez un barème, une classe ou un groupe et la date, puis placez pour chaque élève le curseur de l'échelle verticale sur sa performance. La note est enregistrée dans MesAppsEPS Prof (feuille « multiconvert »)."
+  ]
+ },
+ {
   "v": "1.37.1",
   "date": "2026-12-02",
   "items": [
