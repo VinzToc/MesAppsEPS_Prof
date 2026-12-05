@@ -133,7 +133,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 #msg,#msgE{font-size:.9rem}#msg:not(:empty),#msgE:not(:empty){padding:8px 11px;margin-top:8px}
 @media(max-width:620px){.imr .btn{width:100%;text-align:center}}
 h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
-.imr .imt>b{display:flex;align-items:center;gap:12px}.ft{width:48px;height:56px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.imr .imt b{font-size:1.12rem}.imr .imt span{font-size:.92rem}.imh{font-size:1.2rem!important;text-transform:uppercase;letter-spacing:.1em}
+.imr .imt>b{display:flex;align-items:center;gap:12px}.ft{width:48px;height:56px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.ftd{font-size:2.5rem;line-height:1;flex:none;width:48px;text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.imr .imt b{font-size:1.12rem}.imr .imt span{font-size:.92rem}.imh{font-size:1.2rem!important;text-transform:uppercase;letter-spacing:.1em}
 #aup,#stp{font-size:.92rem;line-height:1.4;opacity:.88}.imr .imt #aup b,.imr .imt #stp b{font-size:inherit;color:var(--tx)}
 #ntm .fc{max-width:480px;border-radius:22px;text-align:center}#ntm h3{margin:4px 0 10px;font-size:1.3rem}#ntm .ntb{line-height:1.5;font-size:1rem;text-align:left}#ntm .ntb div{margin:4px 0}
 #ntm.ok h3{color:#6ff0a0}#ntm.er h3{color:#ff8f8f}#ntm.wa h3{color:#ffd27f}
@@ -160,7 +160,7 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
   <h3 class="imh">💾 Sauvegarder</h3>
   <div class="imr c-pu"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> Toutes les données du portail</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
    <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
-  <div class="imr c-cy"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
+  <div class="imr c-cy"><div class="imt"><b><span class="ftd" aria-hidden="true">📁</span> De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
    <div class="imb"><span id="aub2"></span><span id="stb2"></span></div></div>
   <div id="bkm" class="bkm"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
