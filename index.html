@@ -133,7 +133,7 @@ ul.dn table{margin-top:8px;font-size:.8rem;background:rgba(0,0,0,.25);border-rad
 #msg,#msgE{font-size:.9rem}#msg:not(:empty),#msgE:not(:empty){padding:8px 11px;margin-top:8px}
 @media(max-width:620px){.imr .btn{width:100%;text-align:center}}
 h2 .kp{color:#4aa3ff}h2 .ke{color:#3fcf6e}
-.imr .imt b{font-size:1.12rem}.imr .imt span{font-size:.92rem}.imh{font-size:1.2rem!important;text-transform:uppercase;letter-spacing:.1em}
+.imr .imt>b{display:flex;align-items:center;gap:12px}.ft{width:48px;height:56px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}.imr .imt b{font-size:1.12rem}.imr .imt span{font-size:.92rem}.imh{font-size:1.2rem!important;text-transform:uppercase;letter-spacing:.1em}
 #aup,#stp{font-size:.92rem;line-height:1.4;opacity:.88}.imr .imt #aup b,.imr .imt #stp b{font-size:inherit;color:var(--tx)}
 #ntm .fc{max-width:480px;border-radius:22px;text-align:center}#ntm h3{margin:4px 0 10px;font-size:1.3rem}#ntm .ntb{line-height:1.5;font-size:1rem;text-align:left}#ntm .ntb div{margin:4px 0}
 #ntm.ok h3{color:#6ff0a0}#ntm.er h3{color:#ff8f8f}#ntm.wa h3{color:#ffd27f}
@@ -146,22 +146,21 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
 <section id="t1" class="tab act">
  <div id="bkb" class="bkb" hidden><span id="bkt"></span><button class="btn b" id="bkn">💾 Sauvegarder maintenant</button></div>
  <div class="card" id="bkc"><h2>📥 Importer</h2>
-  <div class="imr c-or" id="drop"><div class="imt"><b>📋 Mes listes d’élèves depuis Pronote</b><span>Fichier <b>.csv</b> : ajoute les nouveaux élèves et met à jour les existants, sans rien supprimer.</span>
-   <label class="chk"><input type="checkbox" id="gcb"><span>N’oubliez pas de cocher cette case si votre liste est un <b>groupe d’enseignement</b> (1re / Tle) : les élèves gardent leur classe et rejoignent le groupe.</span></label></div>
+  <div class="imr c-or" id="drop"><div class="imt"><b><img class="ft" src="icons/ft-csv.svg" alt=""> Mes listes d’élèves depuis Pronote</b><span>Fichier <b>.csv</b> : ajoute les nouveaux élèves et met à jour les existants, sans rien supprimer.</span></div>
    <label class="btn b">📂 Choisir<input id="file" type="file" accept=".csv,text/csv" hidden></label></div>
-  <div class="imr c-bl" id="dropX"><div class="imt"><b>📊 Une sauvegarde de fichier compilé Mes AppsEPS Prof</b><span>Fichier <b>.xlsx</b> exporté depuis le portail : met à jour le portail avec les données des applications (inscriptions, évaluations, suivi…).</span></div>
+  <div class="imr c-bl" id="dropX"><div class="imt"><b><img class="ft" src="icons/ft-xlsx.svg" alt=""> Une sauvegarde de fichier compilé Mes AppsEPS Prof</b><span>Fichier <b>.xlsx</b> exporté depuis le portail : met à jour le portail avec les données des applications (inscriptions, évaluations, suivi…).</span></div>
    <label class="btn b">📂 Choisir<input id="filex" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label></div>
   <div id="msg"></div>
-  <div class="imr c-gr" id="dropE"><div class="imt"><b>📤 Un fichier élève issu de MesAppsEPS Élève</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
+  <div class="imr c-gr" id="dropE"><div class="imt"><b><img class="ft" src="icons/ft-xlsx.svg" alt=""> Un fichier élève issu de MesAppsEPS Élève</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
    <label class="btn b">📂 Choisir<input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label></div>
   <div id="msgE"></div>
-  <div class="imr c-rd"><div class="imt"><b>⬆ Une sauvegarde complète du portail</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
+  <div class="imr c-rd"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> Une sauvegarde complète du portail</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
    <label class="btn r">📂 Choisir<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
   <div id="info"></div>
   <h3 class="imh">💾 Sauvegarder</h3>
-  <div class="imr c-pu"><div class="imt"><b>⬇ Toutes les données du portail</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
+  <div class="imr c-pu"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> Toutes les données du portail</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
    <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
-  <div class="imr c-cy"><div class="imt"><b>📁 De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
+  <div class="imr c-cy"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
    <div class="imb"><span id="aub2"></span><span id="stb2"></span></div></div>
   <div id="bkm" class="bkm"></div>
   <p class="rgpd">🔒 RGPD : les données restent <b>uniquement sur cet appareil</b> (stockage local du navigateur). Aucun serveur, aucun suivi, aucun cookie. Chaque import fusionne et met à jour la liste globale. ⚖️ Utilisé avec des élèves, l'outil doit être <b>déclaré au chef d'établissement</b> (registre des traitements) et les familles <b>informées</b> : voir la <a href="confidentialite.html#s2" style="color:var(--c1)">politique de confidentialité</a> (modèle d'information inclus).</p>
@@ -191,7 +190,8 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn b" id="gro">👥 Oui, c’est un groupe</button><button class="btn" id="grs">Classes séparées</button><button class="btn r" id="grc">Annuler</button></div></div></div>
 <div id="clm" class="ov" hidden><div class="fc nvc"><button id="clx" aria-label="Fermer" class="xb">✕</button>
  <h3>🏫 Classe des élèves de ce fichier ?</h3><p id="clt" class="rgpd"></p>
- <label>Classe à utiliser<input id="cln" autocomplete="off"></label>
+ <label class="chk" style="margin:6px 0 10px"><input type="checkbox" id="clg"><span>Cocher la case si cette liste est un <b>groupe d’enseignement</b> et non une classe unique : les élèves gardent leur classe et rejoignent le groupe.</span></label>
+ <label id="cll">Classe à utiliser<input id="cln" autocomplete="off"></label>
  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn b" id="clo">✔ Oui, pour tous les élèves</button><button class="btn" id="clv">Seulement ceux sans classe</button><button class="btn" id="cls">Non, garder le fichier tel quel</button><button class="btn r" id="clc">Annuler</button></div></div></div>
 <div id="ntm" class="ov" hidden role="dialog" aria-modal="true"><div class="fc"><button id="ntx" aria-label="Fermer" class="xb">✕</button><h3 id="ntt"></h3><div id="ntb" class="ntb"></div><div class="row" style="justify-content:center;margin-top:16px"><button class="btn b" id="nto">OK</button></div></div></div>
 <div id="nvm" class="ov" hidden><div class="fc nvc"><button id="nvx" aria-label="Fermer" class="xb">✕</button>
@@ -313,12 +313,13 @@ $('#fc').onchange=$('#fs').oninput=draw;
 /* À chaque import CSV, on demande si le nom du fichier est la classe des élèves */
 const nrm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function choixClasse(a){const nom=a.suggestion||'';if(!a.n)return Promise.resolve(undefined);
+ const maj=()=>{const g=$('#clg').checked;$('#cll').hidden=g;$('#cls').hidden=g;$('#clv').hidden=g||!(sans>0&&sans<a.n);$('#clo').textContent=g?'👥 Continuer (groupe d’enseignement)':'✔ Oui, pour tous les élèves'};
  const noms=a.classes.filter(c=>c.nom).map(c=>c.nom),sans=a.vides||0;
  return new Promise(res=>{const o=$('#clm');$('#cln').value=nom;
   $('#clt').innerHTML=`Le nom de ce fichier est <b>« ${esc(nom)} »</b>. Est-ce la classe des ${a.n} élève(s) importé(s) ?<br><span style="opacity:.8">`+(noms.length?`Classe(s) indiquée(s) dans le fichier : ${esc(noms.join(', '))}`+(sans?` · ${sans} élève(s) sans classe`:''):'Aucune classe n’est indiquée dans le fichier.')+'</span>';
-  $('#clv').hidden=!(sans>0&&sans<a.n);
+  $('#clg').checked=false;$('#clg').onchange=maj;maj();
   const fin=v=>{o.hidden=true;res(v)},nm=()=>{const v=$('#cln').value.trim();if(!v)$('#cln').focus();return v};
-  $('#clo').onclick=()=>{const v=nm();if(v)fin({nom:v,mode:'tous'})};
+  $('#clo').onclick=()=>{if($('#clg').checked)return fin({groupe:true});const v=nm();if(v)fin({nom:v,mode:'tous'})};
   $('#clv').onclick=()=>{const v=nm();if(v)fin({nom:v,mode:'vides'})};
   $('#cls').onclick=()=>fin(undefined);$('#clc').onclick=()=>fin(null);$('#clx').onclick=()=>fin(null);o.hidden=false;$('#cln').focus()})}
 function choixGroupe(a,force){return new Promise(res=>{const o=$('#grm');$('#grn').value=a.suggestion||'';
@@ -327,9 +328,9 @@ function choixGroupe(a,force){return new Promise(res=>{const o=$('#grm');$('#grn
  $('#grs').hidden=force&&a.classes.length<2;const fin=v=>{o.hidden=true;res(v)};
  $('#gro').onclick=()=>{const v=$('#grn').value.trim();if(!v){$('#grn').focus();return}fin({groupe:v})};
  $('#grs').onclick=()=>fin({});$('#grc').onclick=()=>fin(null);$('#grx').onclick=()=>fin(null);o.hidden=false;$('#grn').focus()})}
-async function imp(f){const m=$('#msg');$('#bkm').textContent='';if(/\.json$/i.test(f.name)){m.style.color='#ffd27f';m.textContent='Ce fichier .json est une sauvegarde : utilisez la tuile rouge « Une sauvegarde complète du portail » (elle remplace toutes les données).';return}const gf=$('#gcb').checked;$('#gcb').checked=false;let opt={};
+async function imp(f){const m=$('#msg');$('#bkm').textContent='';if(/\.json$/i.test(f.name)){m.style.color='#ffd27f';m.textContent='Ce fichier .json est une sauvegarde : utilisez la tuile rouge « Une sauvegarde complète du portail » (elle remplace toutes les données).';return}let gf=false,opt={};
  if(!/\.xlsx$/i.test(f.name)){try{const a=await EPS.analyserCSV(f);let cl;const ann=()=>{m.style.color='#ffd27f';m.textContent='Import annulé.'};
-  if(!gf){cl=await choixClasse(a);if(cl===null)return ann();if(cl){opt.classe=cl.nom;opt.classeMode=cl.mode}}
+  if(!gf){cl=await choixClasse(a);if(cl===null)return ann();if(cl&&cl.groupe){gf=true;cl=undefined}else if(cl){opt.classe=cl.nom;opt.classeMode=cl.mode}}
   const nc=cl?(cl.mode==='tous'?1:new Set([...a.classes.filter(c=>c.nom).map(c=>nrm(c.nom)),nrm(cl.nom)]).size):a.classes.length;
   if(nc>1||(gf&&a.n)){const g=await choixGroupe(a,gf);if(!g)return ann();Object.assign(opt,g)}}catch(e){}}
  try{const r=await EPS.importFile(f,opt);m.style.color='#6ff0a0';

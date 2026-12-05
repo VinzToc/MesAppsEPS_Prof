@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.38.0",
+  "date": "2026-12-05",
+  "items": [
+   "Accueil : un logo CSV, XLSX ou JSON signale le type de fichier de chaque tuile. La case « groupe d'enseignement » se coche maintenant dans la fenêtre qui s'ouvre à l'import d'une liste Pronote."
+  ]
+ },
+ {
   "v": "1.37.3",
   "date": "2026-12-05",
   "items": [
