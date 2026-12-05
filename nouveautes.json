@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.37.3",
+  "date": "2026-12-05",
+  "items": [
+   "Accueil : sections « Importer » et « Sauvegarder » aux intitulés clarifiés, et nouvelle tuile « De façon automatique les données du portail » qui regroupe la sauvegarde automatique et le stockage protégé."
+  ]
+ },
+ {
   "v": "1.37.2",
   "date": "2026-12-02",
   "items": [
