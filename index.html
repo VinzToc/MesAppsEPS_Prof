@@ -159,7 +159,7 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
    <label class="btn r">📂 Choisir<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
   <div id="info"></div>
   <h3 class="imh">💾 Sauvegarder</h3>
-  <div class="imr c-pu"><div class="imt"><b>⬇ Une sauvegarde complète</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
+  <div class="imr c-pu"><div class="imt"><b>⬇ Toutes les données du portail</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
    <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
   <div class="imr c-cy"><div class="imt"><b>📁 De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
    <div class="imb"><span id="aub2"></span><span id="stb2"></span></div></div>
@@ -422,7 +422,7 @@ async function autoEcrire(dir,force){if(!(await EPS.all()).length)return false;c
  try{const vieux=[];for await(const [n] of dir.entries())if(/^Mes_Apps_EPS_sauvegarde_\d{4}-\d\d-\d\d\.json$/.test(n))vieux.push(n);vieux.sort().slice(0,-7).forEach(n=>dir.removeEntry(n).catch(()=>{}))}catch(e){}
  localStorage.setItem(BK_KEY,Date.now());localStorage.setItem('EPS_BK_FP',fp);AUTO.dernier=Date.now();return true}
 async function autoEtat(){const p=$('#aup'),bt=$('#aub2');if(!p)return;
- if(!AUTO.dispo){p.innerHTML='📱 Sauvegarde automatique <b>indisponible</b> sur tablette ou téléphone (le navigateur ne le permet pas) : utilisez « Une sauvegarde complète » (un rappel s’affiche en haut de l’accueil).';bt.innerHTML='';return}
+ if(!AUTO.dispo){p.innerHTML='📱 Sauvegarde automatique <b>indisponible</b> sur tablette ou téléphone (le navigateur ne le permet pas) : utilisez « Toutes les données du portail » (un rappel s’affiche en haut de l’accueil).';bt.innerHTML='';return}
  if(!AUTO.dir){p.innerHTML='Sauvegarde automatique <b>inactive</b>. Choisissez un dossier de votre ordinateur (ou de votre ENT synchronisé) : les données y sont enregistrées dès qu’elles changent, avec les 7 dernières journées conservées.';bt.innerHTML='<button class="btn b" id="aub">📁 Activer</button>';$('#aub').onclick=autoChoisir;return}
  if(!AUTO.ok){p.innerHTML='Sauvegarde automatique <b>en pause</b> : le navigateur demande de réautoriser le dossier « '+esc(AUTO.dir.name)+' ».';bt.innerHTML='<button class="btn b" id="aur">Reprendre</button><button class="btn r" id="aux">Désactiver</button>';$('#aur').onclick=autoReprendre;$('#aux').onclick=autoStop;return}
  p.innerHTML='Sauvegarde automatique <b>active</b> dans « '+esc(AUTO.dir.name)+' »'+(AUTO.dernier?' · dernière écriture à '+new Date(AUTO.dernier).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+'.';bt.innerHTML='<button class="btn r" id="aux">Désactiver</button>';$('#aux').onclick=autoStop}
