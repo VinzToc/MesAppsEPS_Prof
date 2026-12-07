@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.38.3",
+  "date": "2026-12-07",
+  "items": [
+   "Nouvelle application ReformuBot Prof : préparez des reformulations de vos consignes (plus simple, étape par étape, exemple et image), avec l'aide facultative de l'IA Albert de l'État, partagez-les par QR code ou lien, et voyez ce que les élèves n'ont pas compris (feuille « reformubot »)."
+  ]
+ },
+ {
   "v": "1.38.0",
   "date": "2026-12-05",
   "items": [
