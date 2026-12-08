@@ -394,10 +394,11 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 /* ───── Sauvegarde complète (élèves + données de toutes les applications du même domaine) ───── */
 const BK_KEY='EPS_DERNIERE_SAUVEGARDE',BK_EXC=/^(EPS_NV_|EPS_VERSION_VUE|EPS_ELEVES_VERSION_VUE|EPS_DERNIERE_SAUVEGARDE|EPS_BK_FP)|derniere_sauvegarde/i;
 const bkKeys=()=>{const k=[];try{for(let i=0;i<localStorage.length;i++){const n=localStorage.key(i);if(n&&!BK_EXC.test(n))k.push(n)}}catch(e){}return k};
+let BK_SALE=false;
 async function bkBanner(){const b=$('#bkb');if(!b)return;const has=L.length||bkKeys().length;let t=+localStorage.getItem(BK_KEY)||0,a=t?Math.floor((Date.now()-t)/864e5):null,chg=false;
- try{if(has&&a!==null&&a>=1)chg=(await bkEmpreinte())!==localStorage.getItem('EPS_BK_FP')}catch(e){}
- const dossier=AUTO.actif&&AUTO.ok;b.hidden=!(has&&!dossier&&(a===null||a>=7||(chg&&a>=1)));
- if(!b.hidden)$('#bkt').textContent=a===null?'💾 Aucune sauvegarde complète n’a encore été faite sur cet appareil.':chg?'💾 Des données ont changé depuis votre dernière sauvegarde complète (il y a '+a+' jour'+(a>1?'s':'')+').':'💾 Dernière sauvegarde complète il y a '+a+' jours.'}
+ try{if(has&&a!==null)chg=(await bkEmpreinte())!==localStorage.getItem('EPS_BK_FP')}catch(e){}
+ const dossier=AUTO.actif&&AUTO.ok;BK_SALE=!!(has&&!dossier&&(a===null||chg));b.hidden=!(has&&!dossier&&(a===null||a>=7||chg));
+ if(!b.hidden)$('#bkt').textContent=a===null?'💾 Aucune sauvegarde complète n’a encore été faite sur cet appareil. Pensez à sauvegarder avant de fermer le portail.':chg?'💾 Des données ont changé depuis votre dernière sauvegarde complète'+(a>0?' (il y a '+a+' jour'+(a>1?'s':'')+')':'')+'. Pensez à sauvegarder avant de fermer le portail (ou activez la sauvegarde automatique dans un dossier).':'💾 Dernière sauvegarde complète il y a '+a+' jours.'}
 async function bkObjet(){const ls={};bkKeys().forEach(k=>{ls[k]=localStorage.getItem(k)});return{format:'MesAppsEPS-sauvegarde-complete',v:1,date:new Date().toISOString(),portail:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),eleves:await EPS.all(),meta:await EPS.meta(),stockage:ls}}
 /* empreinte des données (pour savoir si elles ont changé depuis la dernière sauvegarde) */
 async function bkEmpreinte(){const o=await bkObjet();const t=JSON.stringify([o.eleves,o.stockage]);let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return t.length+':'+h}
@@ -431,7 +432,10 @@ async function autoChoisir(){try{const d=await window.showDirectoryPicker({id:'m
 async function autoReprendre(){try{const r=await AUTO.dir.requestPermission({mode:'readwrite'});AUTO.ok=r==='granted';if(AUTO.ok)await autoEcrire(AUTO.dir,true)}catch(e){toast('❌ '+e.message)}autoEtat();bkBanner()}
 async function autoStop(){AUTO.dir=null;AUTO.actif=AUTO.ok=false;try{await cfg('readwrite',st=>st.delete('dossier'))}catch(e){}autoEtat();bkBanner()}
 async function autoTick(force){if(!(AUTO.dir&&AUTO.ok))return;try{if(await autoEcrire(AUTO.dir,false)){autoEtat()}}catch(e){AUTO.ok=false;autoEtat();bkBanner()}}
-async function autoInit(){if(!AUTO.dispo){autoEtat();return}try{const d=await cfg('readonly',st=>st.get('dossier'));if(d){AUTO.dir=d;AUTO.actif=true;AUTO.ok=(await d.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}autoEtat();bkBanner();setInterval(autoTick,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoTick()})}
+async function autoRetrouver(){if(!(AUTO.dir&&AUTO.ok))return;try{if((await EPS.all()).length)return;const f=await(await AUTO.dir.getFileHandle('Mes_Apps_EPS_sauvegarde_auto.json')).getFile();const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.eleves)||!o.eleves.length)return;await bkRestaurer(f)}catch(e){}}
+addEventListener('beforeunload',e=>{if(BK_SALE){e.preventDefault();e.returnValue=''}});
+setInterval(bkBanner,30000);addEventListener('storage',bkBanner);addEventListener('pagehide',()=>{autoTick()});
+async function autoInit(){if(!AUTO.dispo){autoEtat();return}try{const d=await cfg('readonly',st=>st.get('dossier'));if(d){AUTO.dir=d;AUTO.actif=true;AUTO.ok=(await d.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}autoEtat();bkBanner();await autoRetrouver();setInterval(autoTick,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoTick()})}
 window.EPS_AUTO={autoEcrire};
 $('#bks').onclick=bkSauver;$('#bkn').onclick=bkSauver;$('#fbk').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&bkRestaurer(f)};
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(bkStock)}catch(e){}bkStock();
