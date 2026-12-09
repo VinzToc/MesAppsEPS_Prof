@@ -1,4 +1,4 @@
-# Guide d'intégration d'une application à MesAppsEPS Prof (eps-core.js v2.7)
+# Guide d'intégration d'une application à MesAppsEPS Prof (eps-core.js v2.8)
 
 Principe : toutes les applications hébergées sous `https://vinztoc.github.io/…` partagent la **même base locale** (IndexedDB « MesAppsEPS »), car le stockage du navigateur est lié au domaine, pas au dépôt. Une application enregistre donc ses données **directement** dans MesAppsEPS Prof, sans passer par un fichier. Le fichier .xlsx sert de sauvegarde et de transfert entre appareils.
 
@@ -73,3 +73,11 @@ Le portail lit la colonne « Sexe » (Masculin / Féminin) du CSV Pronote et la 
 - L'appli doit être installable : `manifest.webmanifest` (avec `short_name` et une icône 192) + service worker, et `footer.js` dans la liste du `sw.js`.
 - `<div id="eps-install-ancre"></div>` place la carte à cet endroit ; sinon elle flotte en bas de l'écran (au-dessus d'une barre d'onglets fixe).
 - `data-install="non"` sur la balise du footer désactive la carte (appli qui a déjà la sienne) ; `data-bandeau="non"` affiche la carte sans le bandeau VinZ Neuron.
+
+## Sauvegarde automatique dans les applications (eps-core.js v2.8)
+Rien à coder : dès que l'application charge `eps-core.js` v2.8, elle écrit la **même sauvegarde complète .json** que le portail dans le dossier choisi dans la tuile « De façon automatique les données du portail » (applis prof) ou dans « 🔁 Sauvegarde automatique » de MesAppsEPS Élève (applis élèves, qui chargent aussi `eleve-core.js`).
+- Mêmes règles que le portail : écriture quelques secondes après chaque modification (localStorage ou base élèves), puis toutes les 30 s et à la fermeture si quelque chose a changé ; fichier `…_sauvegarde_auto.json` + une copie par jour, 7 jours conservés ; rien n'est écrit tant qu'aucun élève n'est présent sur l'appareil.
+- Si le navigateur a retiré l'autorisation du dossier et que des données ne sont pas sauvegardées, un petit bandeau « 💾 Sauvegarde automatique en pause · Reprendre » s'affiche en bas à gauche de l'appli.
+- Ordinateur (Chrome / Edge) uniquement : sur tablette ou téléphone, rien ne s'affiche.
+- `EPS.sauvegarde.maintenant()` force une écriture (bouton « Enregistrer » de l'appli, par exemple) ; `EPS.sauvegarde.etat()` renvoie `{dispo, dossier, active, derniere, mode}`.
+- Les portails chargent `<script src="eps-core.js" data-auto="non">` : ils gardent leur propre tuile de sauvegarde.

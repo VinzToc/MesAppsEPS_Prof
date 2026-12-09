@@ -1,4 +1,11 @@
 [
+ {
+  "v": "1.40.0",
+  "date": "2026-12-09",
+  "items": [
+   "Sauvegarde automatique dans toutes les applications du portail : une fois le dossier choisi dans la tuile « De façon automatique les données du portail », chaque application (SuiviProf, CompEval, MultiConvert…) y enregistre la sauvegarde complète dès que vous saisissez quelque chose, sans repasser par le portail. Si le navigateur demande de réautoriser le dossier, un petit bandeau « Reprendre » s'affiche dans l'application."
+  ]
+ },
   {
     "v": "1.39.0",
     "date": "2026-12-08",
