@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.40.0",
+    "date": "2026-12-09",
+    "items": [
+      "Applis pour les élèves : choisissez, pour chaque classe ou groupe, les applis du portail élève à partager. Le QR code et le lien de la classe n'affichent alors que ces applis aux élèves (choix mémorisé dans la sauvegarde complète)."
+    ]
+  },
+  {
     "v": "1.39.0",
     "date": "2026-12-08",
     "items": [
