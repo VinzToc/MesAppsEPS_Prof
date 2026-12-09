@@ -160,6 +160,8 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
   <h3 class="imh">💾 Sauvegarder</h3>
   <div class="imr c-pu"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> Toutes les données du portail</b><span>Crée un fichier <b>.json</b> avec la liste des élèves, toutes les saisies des applications <b>et les carnets / grilles</b> (SuiviProf, CompEval…) de cet appareil. À faire régulièrement.</span></div>
    <button class="btn b" id="bks">⬇ Sauvegarder</button></div>
+  <div class="imr c-bl"><div class="imt"><b><img class="ft" src="icons/ft-xlsx.svg" alt=""> Le fichier compilé de toutes les applications</b><span>Crée un fichier <b>.xlsx</b> avec la liste des élèves et <b>une feuille par application</b> (inscriptions, évaluations, suivi…). Lisible dans un tableur et réimportable par la tuile bleue « Une sauvegarde de fichier compilé ».</span></div>
+   <button class="btn b" id="bkx">⬇ Exporter (.xlsx)</button></div>
   <div class="imr c-cy"><div class="imt"><b><img class="ft" src="icons/ft-dossier.svg" alt=""> De façon automatique les données du portail</b><span id="aup"></span><span id="stp"></span></div>
    <div class="imb"><span id="aub2"></span><span id="stb2"></span></div></div>
   <div id="bkm" class="bkm"></div>
@@ -336,6 +338,7 @@ async function imp(f){const m=$('#msg');$('#bkm').textContent='';if(/\.json$/i.t
  try{const r=await EPS.importFile(f,opt);m.style.color='#6ff0a0';
  m.textContent=`✅ ${r.add} ajouté(s), ${r.upd} mis à jour.`+(r.apps?` ${r.apps} feuille(s) d'application intégrée(s).`:'')+(r.ign?` ${r.ign} ligne(s) ignorée(s) (élève absent de la liste).`:'')+(r.cols&&r.cols.length?` ⚠ Colonnes absentes : ${r.cols.join(', ')}`:'')+(opt.groupe?` Groupe « ${opt.groupe} » mis à jour : les élèves gardent leur classe.`:'')+(/\.xlsx$/i.test(f.name)?'':' La liste est disponible pour toutes vos applications.');refresh()}catch(e){m.style.color='#ff8f8f';m.textContent='❌ '+e.message}}
 async function dl(){EPS.downloadXLSX(await EPS.exportXLSX(),'Mes_Apps_EPS_'+new Date().toISOString().slice(0,10)+'.xlsx')}
+async function bkXlsx(){const m=$('#bkm');try{const n=(await EPS.all()).length;if(!n)throw new Error('Aucun élève sur cet appareil : importez d’abord la liste Pronote (.csv) ou un fichier compilé (.xlsx).');await dl();m.style.color='#6ff0a0';m.textContent=`✅ Fichier compilé (.xlsx) téléchargé : ${n} élève(s) et les feuilles de toutes les applications.`}catch(x){m.style.color='#ff8f8f';m.textContent='❌ '+x.message}}
 async function impE(fs){const m=$('#msgE');m.style.color='#6ff0a0';m.innerHTML='';let tot={upd:0,apps:0,ign:0};
  for(const f of fs){try{if(!/\.xlsx$/i.test(f.name))throw new Error('format .xlsx attendu');const r=await EPS.importXLSX(await f.arrayBuffer(),f.name,{ignorerEleves:true});tot.upd+=r.upd||0;tot.apps+=r.apps||0;tot.ign+=r.ign||0;
   m.innerHTML+=`<div>✅ ${esc(f.name)} : ${r.apps||0} feuille(s) d'application mise(s) à jour dans la fiche de l'élève`+(r.ign?` — ⚠ ${r.ign} ligne(s) ignorée(s) (élève absent de la liste : importez d'abord le CSV Pronote)`:'')+'</div>'}
@@ -347,7 +350,7 @@ drE.ondrop=e=>{e.preventDefault();drE.classList.remove('on');impE([...e.dataTran
 $('#file').onchange=$('#filex').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&imp(f)};
 for(const dr of[$('#drop'),$('#dropX')]){dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');
 dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');e.dataTransfer.files[0]&&imp(e.dataTransfer.files[0])}}
-$('#exp').onclick=dl;
+$('#exp').onclick=dl;$('#bkx').onclick=bkXlsx;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),4500)}
 $('#clr').onclick=async()=>{if(!L.length&&!confirm('Aucun élève n\'est enregistré. Effacer quand même la base ?'))return;
  if(!confirm('⚠ ATTENTION\n\nEffacer DÉFINITIVEMENT toutes les données élèves de cet appareil ?\n(liste Pronote et toutes les saisies des applications)\n\nPensez à exporter le fichier compilé avant.'))return;

@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.39.1",
+    "date": "2026-12-09",
+    "items": [
+      "Accueil, rubrique Sauvegarder : retour de la tuile pour exporter le fichier compilé complet (.xlsx) avec la liste des élèves et une feuille par application."
+    ]
+  },
+  {
     "v": "1.39.0",
     "date": "2026-12-08",
     "items": [
