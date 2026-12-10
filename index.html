@@ -207,7 +207,7 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
 <script src="version.js"></script>
 <script src="config.js"></script>
 <script src="qrcode.js"></script>
-<script src="eps-core.js"></script>
+<script src="eps-core.js" data-auto="non"></script>
 <script>
 document.getElementById("ver").textContent=APP_VERSION;
 const $=s=>document.querySelector(s);let L=[];
@@ -425,9 +425,9 @@ async function autoEcrire(dir,force){if(!(await EPS.all()).length)return false;c
  localStorage.setItem(BK_KEY,Date.now());localStorage.setItem('EPS_BK_FP',fp);AUTO.dernier=Date.now();return true}
 async function autoEtat(){const p=$('#aup'),bt=$('#aub2');if(!p)return;
  if(!AUTO.dispo){p.innerHTML='📱 Sauvegarde automatique <b>indisponible</b> sur tablette ou téléphone (le navigateur ne le permet pas) : utilisez « Toutes les données du portail » (un rappel s’affiche en haut de l’accueil).';bt.innerHTML='';return}
- if(!AUTO.dir){p.innerHTML='Sauvegarde automatique <b>inactive</b>. Choisissez un dossier de votre ordinateur (ou de votre ENT synchronisé) : les données y sont enregistrées dès qu’elles changent, avec les 7 dernières journées conservées.';bt.innerHTML='<button class="btn b" id="aub">📁 Activer</button>';$('#aub').onclick=autoChoisir;return}
+ if(!AUTO.dir){p.innerHTML='Sauvegarde automatique <b>inactive</b>. Choisissez un dossier de votre ordinateur (ou de votre ENT synchronisé) : les données y sont enregistrées dès qu’elles changent, avec les 7 dernières journées conservées. Les applications du portail utiliseront ce même dossier.';bt.innerHTML='<button class="btn b" id="aub">📁 Activer</button>';$('#aub').onclick=autoChoisir;return}
  if(!AUTO.ok){p.innerHTML='Sauvegarde automatique <b>en pause</b> : le navigateur demande de réautoriser le dossier « '+esc(AUTO.dir.name)+' ».';bt.innerHTML='<button class="btn b" id="aur">Reprendre</button><button class="btn r" id="aux">Désactiver</button>';$('#aur').onclick=autoReprendre;$('#aux').onclick=autoStop;return}
- p.innerHTML='Sauvegarde automatique <b>active</b> dans « '+esc(AUTO.dir.name)+' »'+(AUTO.dernier?' · dernière écriture à '+new Date(AUTO.dernier).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+'.';bt.innerHTML='<button class="btn r" id="aux">Désactiver</button>';$('#aux').onclick=autoStop}
+ p.innerHTML='Sauvegarde automatique <b>active</b> dans « '+esc(AUTO.dir.name)+' » (portail et applications)'+(AUTO.dernier?' · dernière écriture à '+new Date(AUTO.dernier).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'')+'.';bt.innerHTML='<button class="btn r" id="aux">Désactiver</button>';$('#aux').onclick=autoStop}
 async function autoChoisir(){try{const d=await window.showDirectoryPicker({id:'mesappseps',mode:'readwrite'});AUTO.dir=d;AUTO.actif=true;AUTO.ok=true;await cfg('readwrite',st=>st.put(d,'dossier'));await autoEcrire(d,true);toast('✅ Sauvegarde automatique activée');autoEtat();bkBanner()}catch(e){if(e.name!=='AbortError')toast('❌ '+e.message)}}
 async function autoReprendre(){try{const r=await AUTO.dir.requestPermission({mode:'readwrite'});AUTO.ok=r==='granted';if(AUTO.ok)await autoEcrire(AUTO.dir,true)}catch(e){toast('❌ '+e.message)}autoEtat();bkBanner()}
 async function autoStop(){AUTO.dir=null;AUTO.actif=AUTO.ok=false;try{await cfg('readwrite',st=>st.delete('dossier'))}catch(e){}autoEtat();bkBanner()}
