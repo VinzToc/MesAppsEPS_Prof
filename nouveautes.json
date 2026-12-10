@@ -1,9 +1,16 @@
 [
  {
-  "v": "1.39.3",
+  "v": "1.39.4",
   "date": "2026-12-10",
   "items": [
    "Accueil, rubrique Sauvegarder : retour de la tuile pour exporter le fichier compilé complet (.xlsx) avec la liste des élèves et une feuille par application."
+  ]
+ },
+ {
+  "v": "1.39.3",
+  "date": "2026-12-10",
+  "items": [
+   "Gestion AS (v1.5.2) : sauvegarde complète au format .json (réglages, inscriptions, dossiers, présences) et restauration depuis ce fichier, pour changer d'appareil ou récupérer ses données."
   ]
  },
  {
