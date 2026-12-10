@@ -1,5 +1,12 @@
 [
  {
+  "v": "1.39.2",
+  "date": "2026-12-10",
+  "items": [
+   "Gestion AS (v1.5.1) : nouvelle case « Section sportive » dans la fiche élève, visible dans la liste, filtrable et présente dans l'export Excel."
+  ]
+ },
+ {
   "v": "1.39.1",
   "date": "2026-12-10",
   "items": [
