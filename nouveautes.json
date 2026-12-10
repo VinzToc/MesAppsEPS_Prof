@@ -1,9 +1,16 @@
 [
  {
-  "v": "1.39.2",
+  "v": "1.39.3",
   "date": "2026-12-10",
   "items": [
    "Accueil, rubrique Sauvegarder : retour de la tuile pour exporter le fichier compilé complet (.xlsx) avec la liste des élèves et une feuille par application."
+  ]
+ },
+ {
+  "v": "1.39.2",
+  "date": "2026-12-10",
+  "items": [
+   "Gestion AS (v1.5.1) : nouvelle case « Section sportive » dans la fiche élève, visible dans la liste, filtrable et présente dans l'export Excel."
   ]
  },
  {
