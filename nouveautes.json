@@ -6,371 +6,378 @@
    "Sauvegarde automatique dans toutes les applications du portail : une fois le dossier choisi dans la tuile « De façon automatique les données du portail », chaque application (SuiviProf, CompEval, MultiConvert…) y enregistre la sauvegarde complète dès que vous saisissez quelque chose, sans repasser par le portail. Si le navigateur demande de réautoriser le dossier, un petit bandeau « Reprendre » s'affiche dans l'application."
   ]
  },
-  {
-    "v": "1.39.0",
-    "date": "2026-12-08",
-    "items": [
-      "Alerte avant de fermer le portail si des données ne sont pas sauvegardées, rappel affiché dès qu'elles changent, et restauration proposée depuis le dossier de sauvegarde automatique si l'appareil est vide."
-    ]
-  },
-  {
-    "v": "1.38.3",
-    "date": "2026-12-07",
-    "items": [
-      "Nouvelle application ReformuBot Prof : préparez des reformulations de vos consignes (plus simple, étape par étape, exemple et image), avec l'aide facultative de l'IA Albert de l'État, partagez-les par QR code ou lien, et voyez ce que les élèves n'ont pas compris (feuille « reformubot »)."
-    ]
-  },
-  {
-    "v": "1.38.0",
-    "date": "2026-12-05",
-    "items": [
-      "Accueil : un logo CSV, XLSX ou JSON signale le type de fichier de chaque tuile. La case « groupe d'enseignement » se coche maintenant dans la fenêtre qui s'ouvre à l'import d'une liste Pronote."
-    ]
-  },
-  {
-    "v": "1.37.3",
-    "date": "2026-12-05",
-    "items": [
-      "Accueil : sections « Importer » et « Sauvegarder » aux intitulés clarifiés, et nouvelle tuile « De façon automatique les données du portail » qui regroupe la sauvegarde automatique et le stockage protégé."
-    ]
-  },
-  {
-    "v": "1.37.2",
-    "date": "2026-12-02",
-    "items": [
-      "MultiConvert : nouvel onglet « Évaluer ». Choisissez un barème, une classe ou un groupe et la date, puis placez pour chaque élève le curseur de l'échelle verticale sur sa performance. La note est enregistrée dans MesAppsEPS Prof (feuille « multiconvert »)."
-    ]
-  },
-  {
-    "v": "1.37.1",
-    "date": "2026-12-02",
-    "items": [
-      "Menu du bas : nouvelles icônes uniformisées et titres d'onglets plus grands."
-    ]
-  },
-  {
-    "v": "1.37.0",
-    "date": "2026-12-02",
-    "items": [
-      "Nouvel onglet « Les Apps » : toutes les applications (professeur, élèves) et la Fabrique d'applis y sont regroupées ; l'accueil ne garde que « Imports et sauvegarde ».",
-      "La tuile VinZ Apps est retirée (le lien reste dans le pied de page)."
-    ]
-  },
-  {
-    "v": "1.36.2",
-    "date": "2026-12-02",
-    "items": [
-      "Les messages d'import, d'export et de sauvegarde s'affichent maintenant dans une fenêtre pop-up.",
-      "Titres plus grands sur toute la page ; « prof » en bleu et « élèves » en vert dans les titres des applis."
-    ]
-  },
-  {
-    "v": "1.36.0",
-    "date": "2026-12-02",
-    "items": [
-      "Accueil simplifié : une seule zone « Imports et sauvegarde » avec un bouton et une explication par action (liste Pronote .csv, fichier compilé .xlsx, fichiers des élèves, sauvegarde .json).",
-      "Restaurer une sauvegarde (en rouge) est désormais séparé des imports : un fichier .json déposé dans une autre zone n'écrase plus rien."
-    ]
-  },
-  {
-    "v": "1.35.7",
-    "date": "2026-12-02",
-    "items": [
-      "Sauvegardes plus sûres : restaurer une sauvegarde qui ne contient aucun élève ne vide plus la liste actuelle (les élèves présents sont conservés).",
-      "La sauvegarde automatique n'écrit plus de fichier quand aucun élève n'est présent, pour ne jamais écraser une bonne sauvegarde par une liste vide.",
-      "Un avertissement s'affiche si l'on sauvegarde ou restaure un fichier sans élève."
-    ]
-  },
-  {
-    "v": "1.35.6",
-    "date": "2026-12-01",
-    "items": [
-      "Nouveau logo de Gestion AS."
-    ]
-  },
-  {
-    "v": "1.35.4",
-    "date": "2026-12-01",
-    "items": [
-      "Correctif iPhone : plus de zoom automatique à la saisie dans les champs, et affichage corrigé de la case « groupe d'enseignement » à l'import des élèves."
-    ]
-  },
-  {
-    "v": "1.35.3",
-    "date": "2026-12-01",
-    "items": [
-      "GroupRun Prof : nouveau logo."
-    ]
-  },
-  {
-    "v": "1.35.1",
-    "date": "2026-12-01",
-    "items": [
-      "MultiConvert : nouveau logo."
-    ]
-  },
-  {
-    "v": "1.35.0",
-    "date": "2026-11-30",
-    "items": [
-      "Nouvelle application MultiConvert : modèles de conversion guidés (temps → vitesse, allure, VMA, palier → vitesse, temps de passage, a × valeur + b) et barèmes de notation par paliers ou progressifs, avec tables filles / garçons. Testeur intégré, export / import .json (bibliothèque VinzNeuron, autre appareil).",
-      "SuiviProf EPS : nouvelle colonne « 🔁 Conversion » qui utilise les modèles MultiConvert (la note d'un barème peut compter dans la moyenne, avec un coefficient) et opération de calcul « Vitesse sur une distance fixe »."
-    ]
-  },
-  {
-    "v": "1.34.7",
-    "date": "2026-11-30",
-    "items": [
-      "Le portail « Mes Apps EPS » devient « MesAppsEPS Prof » : nouveau nom et nouvelle icône (réinstalle l'appli pour voir l'icône)."
-    ]
-  },
-  {
-    "v": "1.34.6",
-    "date": "2026-11-30",
-    "items": [
-      "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours. Proposée aussi dans toutes les applis du portail."
-    ]
-  },
-  {
-    "v": "1.34.5",
-    "date": "2026-11-30",
-    "items": [
-      "Logo de GroupRun Prof mis à jour (mention PROF plus visible)."
-    ]
-  },
-  {
-    "v": "1.34.4",
-    "date": "2026-11-29",
-    "items": [
-      "Nouvelle application GroupRun Prof : suivi des courses d'une classe ou d'un groupe (projets de course, groupes avec objectifs de vitesse et de durée, une tuile par coureur), enregistrée dans la feuille « grouprun »."
-    ]
-  },
-  {
-    "v": "1.34.3",
-    "date": "2026-11-28",
-    "items": [
-      "Gestion AS : les mentions légales (droit à l'image, données personnelles, assurances) sont celles de l'UNSS pour la prise de licence, identiques pour tous : elles ne se règlent plus par établissement."
-    ]
-  },
-  {
-    "v": "1.34.2",
-    "date": "2026-11-28",
-    "items": [
-      "Gestion AS : les mentions légales (droit à l'image, données personnelles, assurances) se règlent dans « Réglages de l'AS » et sont transmises aux élèves par le lien Mon AS, pour que chaque établissement affiche les siennes."
-    ]
-  },
-  {
-    "v": "1.34.1",
-    "date": "2026-11-28",
-    "items": [
-      "Gestion AS : le QR d'inscription de Mon AS est de nouveau reconnu et beaucoup plus simple à scanner ; lecture caméra améliorée et scanner affiché dans un cadre."
-    ]
-  },
-  {
-    "v": "1.34.0",
-    "date": "2026-11-27",
-    "items": [
-      "Nouvelle appli CreaTournoi : tournois et rencontres sur plusieurs terrains ou tables (championnat, poules + phase finale, élimination directe), poules autogérées avec arbitre désigné parmi les joueurs au repos.",
-      "Appli élève associée TournoiTerrain : le gestionnaire de chaque poule reçoit son tournoi par QR code et renvoie les scores au professeur, sans réseau."
-    ]
-  },
-  {
-    "v": "1.33.0",
-    "date": "2026-11-27",
-    "items": [
-      "Politique de confidentialité mise à jour : inscriptions à l'AS (Mon AS / Gestion AS : données, QR code, signatures, paiement en ligne), liens sortants et catalogue précisés.",
-      "Rappel : « sport partagé / handisport » peut révéler une situation de handicap : à utiliser uniquement pour organiser la pratique."
-    ]
-  },
-  {
-    "v": "1.32.0",
-    "date": "2026-11-27",
-    "items": [
-      "Gestion AS : zone « Cotisation en ligne » (lien HelloAsso ou autre) à diffuser aux élèves ; l'import de fichiers .xlsx élèves est retiré, la remise se fait par QR code."
-    ]
-  },
-  {
-    "v": "1.31.2",
-    "date": "2026-11-27",
-    "items": [
-      "Gestion AS : validations en vert, éléments manquants en rouge, bouton ✏️ pour ouvrir la fiche de l'élève."
-    ]
-  },
-  {
-    "v": "1.31.1",
-    "date": "2026-11-27",
-    "items": [
-      "Gestion AS : la caméra se ferme seule après un scan d'inscription, bouton « Fiche » dans la liste des élèves, pastilles à côté du nom, onglets du bas plus visibles, onglet « Cartes d'AS »."
-    ]
-  },
-  {
-    "v": "1.31.0",
-    "date": "2026-11-27",
-    "items": [
-      "Nouvelle application Gestion AS (catégorie AS – UNSS) : elle remplace Gestion AS ENT et Gestion AS Pronote. Inscriptions reçues de Mon AS (QR code ou fichier .xlsx), rapprochement avec la liste Pronote du portail, cotisation, licence, cartes d'AS en PDF, appel par scan et statistiques.",
-      "Mon AS (Applis EPS Élèves) : fiche d'inscription 2026-2027 avec signatures de l'élève et du responsable, carte d'AS générée une fois la fiche complète.",
-      "eps-core.js v2.7 : import XLSX avec liste des lignes à rapprocher manuellement (option orphelins), EPS.delExt et EPS.delExtTous pour supprimer les données d'une application.",
-      "Gestion AS est à réinstaller sur l'écran d'accueil (nouvelle adresse et nouvelle icône)."
-    ]
-  },
-  {
-    "v": "1.30.1",
-    "date": "2026-11-26",
-    "items": [
-      "Import CSV Pronote : à chaque import, le portail demande si le nom du fichier est la classe des élèves (pour tous, ou seulement ceux sans classe), avec un nom modifiable.",
-      "Les fichiers Pronote sans colonne « Classe » sont désormais acceptés."
-    ]
-  },
-  {
-    "v": "1.29.0",
-    "date": "2026-11-26",
-    "items": [
-      "Nouvelle catégorie « AS – UNSS » : ConvocUNSS, TablMarkUNSS et les deux Gestion AS sont regroupées à part.",
-      "Icône d'installation de Mes Apps EPS détourée (coins arrondis, fond transparent) ; icônes Gestion AS en carré à coins arrondis.",
-      "Vérification des mises à jour harmonisée dans toutes les applications (fichier de version unique par appli)."
-    ]
-  },
-  {
-    "v": "1.28.0",
-    "date": "2026-11-26",
-    "items": [
-      "Nouvelle application au catalogue : StepSuivi Prof (suivi des séances de Step, pendant prof de StepCarnet).",
-      "Icônes d'installation détourées (fond transparent) pour TestAptPhys, Gestion AS (ENT et Pronote), PromptPeda, BallStar, ChronoMulti, TabaTimer, LancerPerf, StepCarnet et VMATest : à réinstaller pour voir la nouvelle icône."
-    ]
-  },
-  {
-    "v": "1.27.0",
-    "date": "2026-11-25",
-    "items": [
-      "Polices et bibliothèques hébergées avec les applications : BallStar, TablMarkUNSS et Gestion AS ne contactent plus Google Fonts ni jsDelivr. Plus rapide, utilisable hors ligne dès la première ouverture, et plus simple pour la protection des données.",
-      "Politique de confidentialité mise à jour en conséquence."
-    ]
-  },
-  {
-    "v": "1.26.0",
-    "date": "2026-11-25",
-    "items": [
-      "Bandeau du bas simplifié : logo à côté des liens, plus compact. Il est désormais présent en bas de chaque application (portail prof et élèves), pour que la politique de confidentialité reste accessible même si une application est installée en dehors du portail.",
-      "Politique de confidentialité mise à jour : groupes d'enseignement, sauvegardes (complète et automatique), nouvelles applications (CoordoEPS, TablMarkUNSS), données de sexe et de licence UNSS, services externes utilisés par quelques applications."
-    ]
-  },
-  {
-    "v": "1.25.1",
-    "date": "2026-11-25",
-    "items": [
-      "Nouvelle application au catalogue : TablMarkUNSS Prof (centralisation des feuilles de match UNSS des jeunes officiels, classements, suivi des JO).",
-      "Dans « Applis pour les élèves » : TablMarkUNSS, la table de marque des jeunes officiels."
-    ]
-  },
-  {
-    "v": "1.25.0",
-    "date": "2026-11-24",
-    "items": [
-      "Sauvegarde automatique dans un dossier (ordinateur, Chrome ou Edge) : choisissez un dossier une fois, les données y sont enregistrées toutes seules dès qu'elles changent, avec les 7 dernières journées conservées. Le fichier reste sur votre disque même si le navigateur efface ses données.",
-      "Rappel plus réactif : la bannière de l'accueil apparaît dès le lendemain si des données ont changé depuis la dernière sauvegarde (tablette comprise)."
-    ]
-  },
-  {
-    "v": "1.24.0",
-    "date": "2026-11-24",
-    "items": [
-      "Nouvelle « Sauvegarde complète » sur l'accueil : un seul fichier .json regroupe la liste des élèves, les saisies des applications et les carnets / grilles (SuiviProf, CompEval…). « Restaurer » remet tout en place d'un seul geste, sur cet appareil ou un autre (tablette, PC).",
-      "Un rappel s'affiche en haut de l'accueil si aucune sauvegarde complète n'a été faite depuis 7 jours.",
-      "Indicateur « Stockage protégé » avec bouton pour demander au navigateur de ne pas effacer automatiquement les données.",
-      "Correctif : la version 1.23.0 pouvait empêcher l'affichage de la version du portail ; c'est corrigé."
-    ]
-  },
-  {
-    "v": "1.23.0",
-    "date": "2026-11-24",
-    "items": [
-      "Groupes d'enseignement corrigés : un élève garde sa classe ET peut appartenir à un ou plusieurs groupes (section sportive, choix de menu…). Importer un CSV de groupe ajoute le groupe sans toucher à la classe.",
-      "Nouvelle colonne « Groupes » dans l'onglet Élèves, la fiche élève et les exports ; filtre par classe ou par groupe (👥).",
-      "On peut retirer un élève d'un groupe (fiche, sélection) ou supprimer un groupe entier sans supprimer les élèves.",
-      "Les groupes créés avec la version 1.21/1.22 sont convertis automatiquement : la classe d'origine est restaurée."
-    ]
-  },
-  {
-    "v": "1.23.0",
-    "date": "2026-11-24",
-    "items": [
-      "Nouvelle application CoordoEPS (catégorie Gestion) pour le coordonnateur EPS : calendrier de l'équipe, emplois du temps, installations, services et programmation annuelle des cycles.",
-      "La programmation se partage en un fichier : chaque collègue l'importe dans SuiviProf EPS (Organisation annuelle → « Importer la programmation d'équipe »)."
-    ]
-  },
-  {
-    "v": "1.22.0",
-    "date": "2026-11-23",
-    "items": [
-      "Onglet Élèves : on peut désormais supprimer des élèves d'une classe ou d'un groupe — un par un (bouton « Supprimer » de la fiche), par sélection (cases à cocher) ou toute une classe / un groupe d'un coup.",
-      "Une confirmation est demandée : les saisies des applications de l'élève sont effacées avec lui sur cet appareil."
-    ]
-  },
-  {
-    "v": "1.21.0",
-    "date": "2026-11-23",
-    "items": [
-      "Groupes d'enseignement (1res et Tles, choix de menus) : importez le CSV Pronote du groupe tel quel, le portail propose de le garder ensemble sous le nom du groupe au lieu de le redécouper par classe.",
-      "Les groupes sont repérés par 👥 dans le filtre des classes ; la classe d'origine de chaque élève est conservée sur sa fiche et dans les exports.",
-      "Les CSV de classes complètes s'importent comme avant."
-    ]
-  },
-  {
-    "v": "1.20.0",
-    "date": "2026-11-23",
-    "items": [
-      "Onglet Élèves : bouton « Ajouter un élève » pour saisir à la main un élève dans une classe (nom, prénom, classe, sexe…), utile quand il manque dans l'export Pronote.",
-      "Les saisies de plusieurs élèves à la suite sont possibles : la classe reste pré-remplie."
-    ]
-  },
-  {
-    "v": "1.19.0",
-    "date": "2026-11-23",
-    "items": [
-      "Cette fenêtre « Nouveautés » s'affiche désormais automatiquement à chaque mise à jour du portail.",
-      "En-tête modernisé : titre en casse mixte et logo cerclé d'un anneau dégradé.",
-      "Nouvelles applis au catalogue : SuiviProf EPS et CompEval.",
-      "Noms officiels harmonisés : LancerPerf, StepCarnet, BallStar."
-    ]
-  },
-  {
-    "v": "1.18.0",
-    "date": "2026-11-20",
-    "items": [
-      "La colonne Sexe de Pronote (Masculin / Féminin) est lue à l'import, affichée et modifiable dans l'onglet Élèves.",
-      "Le sexe est inclus dans les exports XLSX et CSV."
-    ]
-  },
-  {
-    "v": "1.17.0",
-    "date": "2026-11-22",
-    "items": [
-      "Nouveau QR code d'accès au portail Applis EPS Élèves.",
-      "Nouvel espace « Créez votre appli ici ! » vers la FabrikApplis EPS, en bas de l'accueil.",
-      "Bouton « D'autres applications sur le portail VinZ Apps »."
-    ]
-  },
-  {
-    "v": "1.16.0",
-    "date": "2026-11-18",
-    "items": [
-      "Les applis sont classées par catégorie (outils, performances, évaluations, statistiques, gestion…), présentées côte à côte."
-    ]
-  },
-  {
-    "v": "1.12.0",
-    "date": "2026-11-17",
-    "items": [
-      "Les applis proposées par des collègues apparaissent directement dans « Applis pour le prof » ou « Applis pour les élèves », avec le nom de l'auteur.",
-      "Politique de confidentialité mise à jour."
-    ]
-  },
-  {
-    "v": "1.9.0",
-    "date": "2026-11-14",
-    "items": [
-      "Bouton « Effacer toutes les données » en rouge, avec confirmation et notification.",
-      "Tuiles agrandies avec leur descriptif ; installation utilisable hors ligne."
-    ]
-  }
+ {
+  "v": "1.39.1",
+  "date": "2026-12-10",
+  "items": [
+   "Gestion AS (v1.5.0) : à l'appel, alerte au scan d'une carte si la cotisation n'est pas réglée, si la fiche n'est pas rendue ou si la licence UNSS manque (au choix). Sauvegarde automatique des données AS dans le dossier de sauvegarde de MesAppsEPS, export Excel des inscrits et des statistiques, import CSV simplifié, nouveau logo. Les inscriptions et présences remontent directement dans MesAppsEPS."
+  ]
+ },
+ {
+  "v": "1.39.0",
+  "date": "2026-12-08",
+  "items": [
+   "Alerte avant de fermer le portail si des données ne sont pas sauvegardées, rappel affiché dès qu'elles changent, et restauration proposée depuis le dossier de sauvegarde automatique si l'appareil est vide."
+  ]
+ },
+ {
+  "v": "1.38.3",
+  "date": "2026-12-07",
+  "items": [
+   "Nouvelle application ReformuBot Prof : préparez des reformulations de vos consignes (plus simple, étape par étape, exemple et image), avec l'aide facultative de l'IA Albert de l'État, partagez-les par QR code ou lien, et voyez ce que les élèves n'ont pas compris (feuille « reformubot »)."
+  ]
+ },
+ {
+  "v": "1.38.0",
+  "date": "2026-12-05",
+  "items": [
+   "Accueil : un logo CSV, XLSX ou JSON signale le type de fichier de chaque tuile. La case « groupe d'enseignement » se coche maintenant dans la fenêtre qui s'ouvre à l'import d'une liste Pronote."
+  ]
+ },
+ {
+  "v": "1.37.3",
+  "date": "2026-12-05",
+  "items": [
+   "Accueil : sections « Importer » et « Sauvegarder » aux intitulés clarifiés, et nouvelle tuile « De façon automatique les données du portail » qui regroupe la sauvegarde automatique et le stockage protégé."
+  ]
+ },
+ {
+  "v": "1.37.2",
+  "date": "2026-12-02",
+  "items": [
+   "MultiConvert : nouvel onglet « Évaluer ». Choisissez un barème, une classe ou un groupe et la date, puis placez pour chaque élève le curseur de l'échelle verticale sur sa performance. La note est enregistrée dans MesAppsEPS Prof (feuille « multiconvert »)."
+  ]
+ },
+ {
+  "v": "1.37.1",
+  "date": "2026-12-02",
+  "items": [
+   "Menu du bas : nouvelles icônes uniformisées et titres d'onglets plus grands."
+  ]
+ },
+ {
+  "v": "1.37.0",
+  "date": "2026-12-02",
+  "items": [
+   "Nouvel onglet « Les Apps » : toutes les applications (professeur, élèves) et la Fabrique d'applis y sont regroupées ; l'accueil ne garde que « Imports et sauvegarde ».",
+   "La tuile VinZ Apps est retirée (le lien reste dans le pied de page)."
+  ]
+ },
+ {
+  "v": "1.36.2",
+  "date": "2026-12-02",
+  "items": [
+   "Les messages d'import, d'export et de sauvegarde s'affichent maintenant dans une fenêtre pop-up.",
+   "Titres plus grands sur toute la page ; « prof » en bleu et « élèves » en vert dans les titres des applis."
+  ]
+ },
+ {
+  "v": "1.36.0",
+  "date": "2026-12-02",
+  "items": [
+   "Accueil simplifié : une seule zone « Imports et sauvegarde » avec un bouton et une explication par action (liste Pronote .csv, fichier compilé .xlsx, fichiers des élèves, sauvegarde .json).",
+   "Restaurer une sauvegarde (en rouge) est désormais séparé des imports : un fichier .json déposé dans une autre zone n'écrase plus rien."
+  ]
+ },
+ {
+  "v": "1.35.7",
+  "date": "2026-12-02",
+  "items": [
+   "Sauvegardes plus sûres : restaurer une sauvegarde qui ne contient aucun élève ne vide plus la liste actuelle (les élèves présents sont conservés).",
+   "La sauvegarde automatique n'écrit plus de fichier quand aucun élève n'est présent, pour ne jamais écraser une bonne sauvegarde par une liste vide.",
+   "Un avertissement s'affiche si l'on sauvegarde ou restaure un fichier sans élève."
+  ]
+ },
+ {
+  "v": "1.35.6",
+  "date": "2026-12-01",
+  "items": [
+   "Nouveau logo de Gestion AS."
+  ]
+ },
+ {
+  "v": "1.35.4",
+  "date": "2026-12-01",
+  "items": [
+   "Correctif iPhone : plus de zoom automatique à la saisie dans les champs, et affichage corrigé de la case « groupe d'enseignement » à l'import des élèves."
+  ]
+ },
+ {
+  "v": "1.35.3",
+  "date": "2026-12-01",
+  "items": [
+   "GroupRun Prof : nouveau logo."
+  ]
+ },
+ {
+  "v": "1.35.1",
+  "date": "2026-12-01",
+  "items": [
+   "MultiConvert : nouveau logo."
+  ]
+ },
+ {
+  "v": "1.35.0",
+  "date": "2026-11-30",
+  "items": [
+   "Nouvelle application MultiConvert : modèles de conversion guidés (temps → vitesse, allure, VMA, palier → vitesse, temps de passage, a × valeur + b) et barèmes de notation par paliers ou progressifs, avec tables filles / garçons. Testeur intégré, export / import .json (bibliothèque VinzNeuron, autre appareil).",
+   "SuiviProf EPS : nouvelle colonne « 🔁 Conversion » qui utilise les modèles MultiConvert (la note d'un barème peut compter dans la moyenne, avec un coefficient) et opération de calcul « Vitesse sur une distance fixe »."
+  ]
+ },
+ {
+  "v": "1.34.7",
+  "date": "2026-11-30",
+  "items": [
+   "Le portail « Mes Apps EPS » devient « MesAppsEPS Prof » : nouveau nom et nouvelle icône (réinstalle l'appli pour voir l'icône)."
+  ]
+ },
+ {
+  "v": "1.34.6",
+  "date": "2026-11-30",
+  "items": [
+   "Nouvelle carte « Installer l'appli sur cet appareil » : installation en un geste (Chrome, Edge, Android) ou rappel des étapes sur iPhone / iPad. « Plus tard » la masque 7 jours. Proposée aussi dans toutes les applis du portail."
+  ]
+ },
+ {
+  "v": "1.34.5",
+  "date": "2026-11-30",
+  "items": [
+   "Logo de GroupRun Prof mis à jour (mention PROF plus visible)."
+  ]
+ },
+ {
+  "v": "1.34.4",
+  "date": "2026-11-29",
+  "items": [
+   "Nouvelle application GroupRun Prof : suivi des courses d'une classe ou d'un groupe (projets de course, groupes avec objectifs de vitesse et de durée, une tuile par coureur), enregistrée dans la feuille « grouprun »."
+  ]
+ },
+ {
+  "v": "1.34.3",
+  "date": "2026-11-28",
+  "items": [
+   "Gestion AS : les mentions légales (droit à l'image, données personnelles, assurances) sont celles de l'UNSS pour la prise de licence, identiques pour tous : elles ne se règlent plus par établissement."
+  ]
+ },
+ {
+  "v": "1.34.2",
+  "date": "2026-11-28",
+  "items": [
+   "Gestion AS : les mentions légales (droit à l'image, données personnelles, assurances) se règlent dans « Réglages de l'AS » et sont transmises aux élèves par le lien Mon AS, pour que chaque établissement affiche les siennes."
+  ]
+ },
+ {
+  "v": "1.34.1",
+  "date": "2026-11-28",
+  "items": [
+   "Gestion AS : le QR d'inscription de Mon AS est de nouveau reconnu et beaucoup plus simple à scanner ; lecture caméra améliorée et scanner affiché dans un cadre."
+  ]
+ },
+ {
+  "v": "1.34.0",
+  "date": "2026-11-27",
+  "items": [
+   "Nouvelle appli CreaTournoi : tournois et rencontres sur plusieurs terrains ou tables (championnat, poules + phase finale, élimination directe), poules autogérées avec arbitre désigné parmi les joueurs au repos.",
+   "Appli élève associée TournoiTerrain : le gestionnaire de chaque poule reçoit son tournoi par QR code et renvoie les scores au professeur, sans réseau."
+  ]
+ },
+ {
+  "v": "1.33.0",
+  "date": "2026-11-27",
+  "items": [
+   "Politique de confidentialité mise à jour : inscriptions à l'AS (Mon AS / Gestion AS : données, QR code, signatures, paiement en ligne), liens sortants et catalogue précisés.",
+   "Rappel : « sport partagé / handisport » peut révéler une situation de handicap : à utiliser uniquement pour organiser la pratique."
+  ]
+ },
+ {
+  "v": "1.32.0",
+  "date": "2026-11-27",
+  "items": [
+   "Gestion AS : zone « Cotisation en ligne » (lien HelloAsso ou autre) à diffuser aux élèves ; l'import de fichiers .xlsx élèves est retiré, la remise se fait par QR code."
+  ]
+ },
+ {
+  "v": "1.31.2",
+  "date": "2026-11-27",
+  "items": [
+   "Gestion AS : validations en vert, éléments manquants en rouge, bouton ✏️ pour ouvrir la fiche de l'élève."
+  ]
+ },
+ {
+  "v": "1.31.1",
+  "date": "2026-11-27",
+  "items": [
+   "Gestion AS : la caméra se ferme seule après un scan d'inscription, bouton « Fiche » dans la liste des élèves, pastilles à côté du nom, onglets du bas plus visibles, onglet « Cartes d'AS »."
+  ]
+ },
+ {
+  "v": "1.31.0",
+  "date": "2026-11-27",
+  "items": [
+   "Nouvelle application Gestion AS (catégorie AS – UNSS) : elle remplace Gestion AS ENT et Gestion AS Pronote. Inscriptions reçues de Mon AS (QR code ou fichier .xlsx), rapprochement avec la liste Pronote du portail, cotisation, licence, cartes d'AS en PDF, appel par scan et statistiques.",
+   "Mon AS (Applis EPS Élèves) : fiche d'inscription 2026-2027 avec signatures de l'élève et du responsable, carte d'AS générée une fois la fiche complète.",
+   "eps-core.js v2.7 : import XLSX avec liste des lignes à rapprocher manuellement (option orphelins), EPS.delExt et EPS.delExtTous pour supprimer les données d'une application.",
+   "Gestion AS est à réinstaller sur l'écran d'accueil (nouvelle adresse et nouvelle icône)."
+  ]
+ },
+ {
+  "v": "1.30.1",
+  "date": "2026-11-26",
+  "items": [
+   "Import CSV Pronote : à chaque import, le portail demande si le nom du fichier est la classe des élèves (pour tous, ou seulement ceux sans classe), avec un nom modifiable.",
+   "Les fichiers Pronote sans colonne « Classe » sont désormais acceptés."
+  ]
+ },
+ {
+  "v": "1.29.0",
+  "date": "2026-11-26",
+  "items": [
+   "Nouvelle catégorie « AS – UNSS » : ConvocUNSS, TablMarkUNSS et les deux Gestion AS sont regroupées à part.",
+   "Icône d'installation de Mes Apps EPS détourée (coins arrondis, fond transparent) ; icônes Gestion AS en carré à coins arrondis.",
+   "Vérification des mises à jour harmonisée dans toutes les applications (fichier de version unique par appli)."
+  ]
+ },
+ {
+  "v": "1.28.0",
+  "date": "2026-11-26",
+  "items": [
+   "Nouvelle application au catalogue : StepSuivi Prof (suivi des séances de Step, pendant prof de StepCarnet).",
+   "Icônes d'installation détourées (fond transparent) pour TestAptPhys, Gestion AS (ENT et Pronote), PromptPeda, BallStar, ChronoMulti, TabaTimer, LancerPerf, StepCarnet et VMATest : à réinstaller pour voir la nouvelle icône."
+  ]
+ },
+ {
+  "v": "1.27.0",
+  "date": "2026-11-25",
+  "items": [
+   "Polices et bibliothèques hébergées avec les applications : BallStar, TablMarkUNSS et Gestion AS ne contactent plus Google Fonts ni jsDelivr. Plus rapide, utilisable hors ligne dès la première ouverture, et plus simple pour la protection des données.",
+   "Politique de confidentialité mise à jour en conséquence."
+  ]
+ },
+ {
+  "v": "1.26.0",
+  "date": "2026-11-25",
+  "items": [
+   "Bandeau du bas simplifié : logo à côté des liens, plus compact. Il est désormais présent en bas de chaque application (portail prof et élèves), pour que la politique de confidentialité reste accessible même si une application est installée en dehors du portail.",
+   "Politique de confidentialité mise à jour : groupes d'enseignement, sauvegardes (complète et automatique), nouvelles applications (CoordoEPS, TablMarkUNSS), données de sexe et de licence UNSS, services externes utilisés par quelques applications."
+  ]
+ },
+ {
+  "v": "1.25.1",
+  "date": "2026-11-25",
+  "items": [
+   "Nouvelle application au catalogue : TablMarkUNSS Prof (centralisation des feuilles de match UNSS des jeunes officiels, classements, suivi des JO).",
+   "Dans « Applis pour les élèves » : TablMarkUNSS, la table de marque des jeunes officiels."
+  ]
+ },
+ {
+  "v": "1.25.0",
+  "date": "2026-11-24",
+  "items": [
+   "Sauvegarde automatique dans un dossier (ordinateur, Chrome ou Edge) : choisissez un dossier une fois, les données y sont enregistrées toutes seules dès qu'elles changent, avec les 7 dernières journées conservées. Le fichier reste sur votre disque même si le navigateur efface ses données.",
+   "Rappel plus réactif : la bannière de l'accueil apparaît dès le lendemain si des données ont changé depuis la dernière sauvegarde (tablette comprise)."
+  ]
+ },
+ {
+  "v": "1.24.0",
+  "date": "2026-11-24",
+  "items": [
+   "Nouvelle « Sauvegarde complète » sur l'accueil : un seul fichier .json regroupe la liste des élèves, les saisies des applications et les carnets / grilles (SuiviProf, CompEval…). « Restaurer » remet tout en place d'un seul geste, sur cet appareil ou un autre (tablette, PC).",
+   "Un rappel s'affiche en haut de l'accueil si aucune sauvegarde complète n'a été faite depuis 7 jours.",
+   "Indicateur « Stockage protégé » avec bouton pour demander au navigateur de ne pas effacer automatiquement les données.",
+   "Correctif : la version 1.23.0 pouvait empêcher l'affichage de la version du portail ; c'est corrigé."
+  ]
+ },
+ {
+  "v": "1.23.0",
+  "date": "2026-11-24",
+  "items": [
+   "Groupes d'enseignement corrigés : un élève garde sa classe ET peut appartenir à un ou plusieurs groupes (section sportive, choix de menu…). Importer un CSV de groupe ajoute le groupe sans toucher à la classe.",
+   "Nouvelle colonne « Groupes » dans l'onglet Élèves, la fiche élève et les exports ; filtre par classe ou par groupe (👥).",
+   "On peut retirer un élève d'un groupe (fiche, sélection) ou supprimer un groupe entier sans supprimer les élèves.",
+   "Les groupes créés avec la version 1.21/1.22 sont convertis automatiquement : la classe d'origine est restaurée."
+  ]
+ },
+ {
+  "v": "1.23.0",
+  "date": "2026-11-24",
+  "items": [
+   "Nouvelle application CoordoEPS (catégorie Gestion) pour le coordonnateur EPS : calendrier de l'équipe, emplois du temps, installations, services et programmation annuelle des cycles.",
+   "La programmation se partage en un fichier : chaque collègue l'importe dans SuiviProf EPS (Organisation annuelle → « Importer la programmation d'équipe »)."
+  ]
+ },
+ {
+  "v": "1.22.0",
+  "date": "2026-11-23",
+  "items": [
+   "Onglet Élèves : on peut désormais supprimer des élèves d'une classe ou d'un groupe — un par un (bouton « Supprimer » de la fiche), par sélection (cases à cocher) ou toute une classe / un groupe d'un coup.",
+   "Une confirmation est demandée : les saisies des applications de l'élève sont effacées avec lui sur cet appareil."
+  ]
+ },
+ {
+  "v": "1.21.0",
+  "date": "2026-11-23",
+  "items": [
+   "Groupes d'enseignement (1res et Tles, choix de menus) : importez le CSV Pronote du groupe tel quel, le portail propose de le garder ensemble sous le nom du groupe au lieu de le redécouper par classe.",
+   "Les groupes sont repérés par 👥 dans le filtre des classes ; la classe d'origine de chaque élève est conservée sur sa fiche et dans les exports.",
+   "Les CSV de classes complètes s'importent comme avant."
+  ]
+ },
+ {
+  "v": "1.20.0",
+  "date": "2026-11-23",
+  "items": [
+   "Onglet Élèves : bouton « Ajouter un élève » pour saisir à la main un élève dans une classe (nom, prénom, classe, sexe…), utile quand il manque dans l'export Pronote.",
+   "Les saisies de plusieurs élèves à la suite sont possibles : la classe reste pré-remplie."
+  ]
+ },
+ {
+  "v": "1.19.0",
+  "date": "2026-11-23",
+  "items": [
+   "Cette fenêtre « Nouveautés » s'affiche désormais automatiquement à chaque mise à jour du portail.",
+   "En-tête modernisé : titre en casse mixte et logo cerclé d'un anneau dégradé.",
+   "Nouvelles applis au catalogue : SuiviProf EPS et CompEval.",
+   "Noms officiels harmonisés : LancerPerf, StepCarnet, BallStar."
+  ]
+ },
+ {
+  "v": "1.18.0",
+  "date": "2026-11-20",
+  "items": [
+   "La colonne Sexe de Pronote (Masculin / Féminin) est lue à l'import, affichée et modifiable dans l'onglet Élèves.",
+   "Le sexe est inclus dans les exports XLSX et CSV."
+  ]
+ },
+ {
+  "v": "1.17.0",
+  "date": "2026-11-22",
+  "items": [
+   "Nouveau QR code d'accès au portail Applis EPS Élèves.",
+   "Nouvel espace « Créez votre appli ici ! » vers la FabrikApplis EPS, en bas de l'accueil.",
+   "Bouton « D'autres applications sur le portail VinZ Apps »."
+  ]
+ },
+ {
+  "v": "1.16.0",
+  "date": "2026-11-18",
+  "items": [
+   "Les applis sont classées par catégorie (outils, performances, évaluations, statistiques, gestion…), présentées côte à côte."
+  ]
+ },
+ {
+  "v": "1.12.0",
+  "date": "2026-11-17",
+  "items": [
+   "Les applis proposées par des collègues apparaissent directement dans « Applis pour le prof » ou « Applis pour les élèves », avec le nom de l'auteur.",
+   "Politique de confidentialité mise à jour."
+  ]
+ },
+ {
+  "v": "1.9.0",
+  "date": "2026-11-14",
+  "items": [
+   "Bouton « Effacer toutes les données » en rouge, avec confirmation et notification.",
+   "Tuiles agrandies avec leur descriptif ; installation utilisable hors ligne."
+  ]
+ }
 ]
