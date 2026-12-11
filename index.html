@@ -153,6 +153,8 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
   <div id="msg"></div>
   <div class="imr c-gr" id="dropE"><div class="imt"><b><img class="ft" src="icons/ft-xlsx.svg" alt=""> Un fichier élève issu de MesAppsEPS Élève</b><span>Fichiers <b>.xlsx</b> renvoyés par les élèves depuis « MesAppsEPS Élève » (plusieurs à la fois possible) : ils mettent à jour la fiche des élèves déjà présents dans la liste.</span></div>
    <label class="btn b">📂 Choisir<input id="fileE" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></label></div>
+  <div class="imr c-gr" id="dropQ"><div class="imt"><b>📷 Un QR code d’élève issu de MesAppsEPS Élève</b><span>L’élève affiche « QR pour mon prof » dans une appli élève : scannez les codes qui défilent, ses données rejoignent la base du portail (sans fichier).</span></div>
+   <button class="btn b" id="btnQR" type="button">📷 Scanner</button></div>
   <div id="msgE"></div>
   <div class="imr c-rd"><div class="imt"><b><img class="ft" src="icons/ft-json.svg" alt=""> Une sauvegarde complète du portail</b><span>Fichier <b>.json</b> qui <b>remplace toutes les données du portail</b> (élèves, carnets, grilles…). À n’utiliser qu’en cas de perte des données ou pour changer d’appareil.</span></div>
    <label class="btn r">📂 Choisir<input id="fbk" type="file" accept=".json,application/json" hidden></label></div>
@@ -437,6 +439,7 @@ addEventListener('beforeunload',e=>{if(BK_SALE){e.preventDefault();e.returnValue
 setInterval(bkBanner,30000);addEventListener('storage',bkBanner);addEventListener('pagehide',()=>{autoTick()});
 async function autoInit(){if(!AUTO.dispo){autoEtat();return}try{const d=await cfg('readonly',st=>st.get('dossier'));if(d){AUTO.dir=d;AUTO.actif=true;AUTO.ok=(await d.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}autoEtat();bkBanner();await autoRetrouver();setInterval(autoTick,60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoTick()})}
 window.EPS_AUTO={autoEcrire};
+$('#btnQR').onclick=()=>window.EPS_QR&&EPS_QR.scanner();
 $('#bks').onclick=bkSauver;$('#bkn').onclick=bkSauver;$('#fbk').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&bkRestaurer(f)};
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(bkStock)}catch(e){}bkStock();
 refresh().then(()=>{bkBanner();autoInit()});
@@ -461,5 +464,5 @@ refresh().then(()=>{bkBanner();autoInit()});
   if(!vue){montrer(L.slice(0,1))}else if(cmp(APP_VERSION,vue)>0){montrer(L.filter(n=>cmp(n.v,vue)>0))}else if(vue!==APP_VERSION)set(APP_VERSION)});
  window.voirNouveautes=()=>charger().then(L=>montrer(L.filter(n=>cmp(n.v,APP_VERSION)<=0).sort((a,b)=>cmp(b.v,a.v)).slice(0,4)))})();
 </script>
-<script src="footer.js" data-pdc="prof" defer></script>
+<script src="portail-barre.js" data-pdc="prof" data-ui="non" defer></script><script src="footer.js" data-pdc="prof" defer></script>
 </body></html>
