@@ -200,7 +200,7 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
  <h3>✨ Nouveautés</h3><div id="nvb"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn b" id="nvo">J'ai compris</button></div></div></div>
 <div id="qrm" class="ov" hidden><div class="fc qc"><button id="qx" aria-label="Fermer" class="xb">✕</button>
  <h2 style="margin:0 0 4px">▦ Portail élèves</h2><p class="rgpd" style="margin:0 0 10px">Affichez ce QR code au tableau ou imprimez-le : les élèves le scannent pour ouvrir « MesAppsEPS Élève ».</p>
- <div id="qrc" class="qrbox"></div><p id="qru" class="qru"></p><p id="qrmsg" class="rgpd" style="min-height:1.2em"></p>
+ <div id="qrc" class="qrbox"></div><p id="qru" class="qru"></p><p id="qrcl" class="rgpd" style="margin:0 0 6px"></p><p id="qrmsg" class="rgpd" style="min-height:1.2em"></p>
  <div class="row" style="justify-content:center"><button class="btn b" id="qrd">⬇ Télécharger (PNG)</button><button class="btn" id="qrl">🔗 Copier le lien</button><button class="btn r" id="qrs" hidden>↗ Partager</button></div></div></div>
 <div id="fiche" hidden><div class="fc"><button id="fx" aria-label="Fermer">✕</button><div id="fbody"></div></div></div>
 <div id="eps-bandeau-ancre"></div>
@@ -383,14 +383,22 @@ catalogue('#appsE',PORTAIL_ELEVES+'apps.json',A=>{APPS=APPS.concat(A.filter(x=>!
 $('#opb').href=PORTAIL_ELEVES;
 function qrCanvas(text,size){const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount(),m=4,px=Math.max(2,Math.floor(size/(n+2*m))),w=(n+2*m)*px,c=document.createElement('canvas');
  c.width=c.height=w;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,w);g.fillStyle='#14151a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+m)*px,(r+m)*px,px,px);return c}
-async function copier(msg){try{await navigator.clipboard.writeText(PORTAIL_ELEVES);msg.textContent='✅ Lien copié.'}catch(e){msg.textContent='Copiez le lien affiché ci-dessus.'}}
-$('#lkb').onclick=()=>{$('#qrm').hidden=false;$('#qrb').onclick();copier($('#qrmsg'))};
-$('#qrb').onclick=()=>{const im=new Image();im.alt='QR code du portail MesAppsEPS Élève';im.src='icons/QRCode_MesAppsEPS_Eleve.png';
- im.onerror=()=>{try{$('#qrc').replaceChildren(qrCanvas(PORTAIL_ELEVES,520))}catch(e){$('#qrc').textContent='QR code indisponible : ajoutez icons/QRCode_MesAppsEPS_Eleve.png'}};
- $('#qrc').replaceChildren(im);$('#qru').textContent=PORTAIL_ELEVES;$('#qrmsg').textContent='';$('#qrs').hidden=!navigator.share;$('#qrm').hidden=false};
+/* Le lien/QR transporte la liste des classes (noms de classes seulement, aucune donnée d'élève) : à la première ouverture, l'élève choisit sa classe dans un menu, sans en recréer de nouvelles */
+async function lienEleves(){let cl=[];try{cl=[...new Set((await EPS.all()).map(e=>(e.classe||'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y,'fr',{numeric:true}))}catch(e){}
+ return{url:PORTAIL_ELEVES+(cl.length?'#classes='+encodeURIComponent(cl.join('|')):''),classes:cl}}
+async function copier(msg){const l=await lienEleves();try{await navigator.clipboard.writeText(l.url);msg.textContent='✅ Lien copié'+(l.classes.length?' (avec la liste des classes).':'.')}catch(e){msg.textContent='Copiez le lien affiché ci-dessus.'}}
+$('#lkb').onclick=()=>{$('#qrm').hidden=false;$('#qrb').onclick().then?.(()=>copier($('#qrmsg')))};
+$('#qrb').onclick=async()=>{const l=await lienEleves();$('#qrmsg').textContent='';
+ const trop=l.url.length>650;
+ const aff=()=>{try{$('#qrc').replaceChildren(qrCanvas(l.url,520))}catch(e){$('#qrc').textContent='QR code indisponible'}};
+ if(trop){$('#qrc').textContent='Liste de classes longue : une suite de QR défile automatiquement (l’élève utilise « 📷 Recevoir les classes de mon prof » sur le portail élève).';const go=()=>QRX.afficher({k:'CL',c:l.classes},{titre:'Classes pour les élèves',aide:'À scanner avec le bouton « Recevoir les classes de mon prof » du portail MesAppsEPS Élève.'});window.QRX?go():(()=>{const x=document.createElement('script');x.src='biblio-qr.js';x.onload=go;document.head.appendChild(x)})()}
+ else if(l.classes.length)aff();else{const im=new Image();im.alt='QR code du portail MesAppsEPS Élève';im.src='icons/QRCode_MesAppsEPS_Eleve.png';im.onerror=aff;$('#qrc').replaceChildren(im)}
+ $('#qru').textContent=l.url.length>120?PORTAIL_ELEVES+'#classes=…':l.url;
+ $('#qrcl').textContent=l.classes.length?'Classes incluses dans ce lien : '+l.classes.join(', ')+'. Les élèves choisiront leur classe dans cette liste (plus de classes créées par erreur). Après un changement de classes, partagez à nouveau ce lien ou ce QR.':'Aucune classe enregistrée pour l’instant : importez d’abord vos listes pour que les élèves puissent choisir leur classe.';
+ $('#qrs').hidden=!navigator.share;$('#qrm').hidden=false};
 $('#qrl').onclick=()=>copier($('#qrmsg'));
-$('#qrs').onclick=()=>navigator.share({title:'MesAppsEPS Élève',url:PORTAIL_ELEVES}).catch(()=>{});
-$('#qrd').onclick=()=>{const im=$('#qrc img');if(im&&im.complete&&im.naturalWidth){const a=document.createElement('a');a.href=im.src;a.download='QR_MesAppsEPS_Eleve.png';document.body.appendChild(a);a.click();a.remove()}else if($('#qrc canvas'))$('#qrc canvas').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR_MesAppsEPS_Eleve.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
+$('#qrs').onclick=async()=>{const l=await lienEleves();navigator.share({title:'MesAppsEPS Élève',url:l.url}).catch(()=>{})};
+$('#qrd').onclick=async()=>{const l=await lienEleves();const c=qrCanvas(l.url,520);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='QR_MesAppsEPS_Eleve.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
 $('#qx').onclick=()=>$('#qrm').hidden=true;$('#qrm').onclick=e=>{if(e.target.id==='qrm')$('#qrm').hidden=true};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 /* ───── Sauvegarde complète (élèves + données de toutes les applications du même domaine) ───── */

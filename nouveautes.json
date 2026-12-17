@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.41.0",
+    "date": "2026-12-17",
+    "items": [
+      "Le lien et le QR « Portail élèves » transportent désormais la liste de vos classes (noms seulement) : les élèves choisissent leur classe dans un menu à la première ouverture. Si la liste est longue, une suite de QR défile automatiquement."
+    ]
+  },
+  {
     "v": "1.40.0",
     "date": "2026-12-11",
     "items": [
