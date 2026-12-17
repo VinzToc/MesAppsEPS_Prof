@@ -206,7 +206,7 @@ nav button .ni{width:26px;height:26px;flex:none;transition:transform .2s}nav but
  <h3>✨ Nouveautés</h3><div id="nvb"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn b" id="nvo">J'ai compris</button></div></div></div>
 <div id="qrm" class="ov" hidden><div class="fc qc"><button id="qx" aria-label="Fermer" class="xb">✕</button>
  <h2 style="margin:0 0 4px" id="qrh">▦ Portail élèves</h2><p class="rgpd" style="margin:0 0 10px" id="qrp">Affichez ce QR code au tableau ou imprimez-le : les élèves le scannent pour ouvrir « MesAppsEPS Élève ».</p>
- <div id="qrc" class="qrbox"></div><p id="qru" class="qru"></p><p id="qrcl" class="rgpd" style="margin:0 0 6px"></p><p id="qrmsg" class="rgpd" style="min-height:1.2em"></p>
+ <div id="qrc" class="qrbox"></div><p id="qru" class="qru"></p><label class="rgpd" style="display:flex;gap:8px;align-items:flex-start;justify-content:center;text-align:left;margin:0 0 6px;cursor:pointer"><input type="checkbox" id="qrcc" style="margin-top:3px"><span>Inclure la liste de mes classes dans le lien / QR <small style="opacity:.8">(décoche pour un QR neutre à partager avec des collègues)</small></span></label><p id="qrcl" class="rgpd" style="margin:0 0 6px"></p><p id="qrmsg" class="rgpd" style="min-height:1.2em"></p>
  <div class="row" style="justify-content:center"><button class="btn b" id="qrd">⬇ Télécharger (PNG)</button><button class="btn" id="qrl">🔗 Copier le lien</button><button class="btn r" id="qrs" hidden>↗ Partager</button></div></div></div>
 <div id="fiche" hidden><div class="fc"><button id="fx" aria-label="Fermer">✕</button><div id="fbody"></div></div></div>
 <div id="eps-bandeau-ancre"></div>
@@ -403,12 +403,15 @@ function pcClasses(cl){const sel=$('#pcs'),cur=sel.value,mem=Object.keys(pcGet()
  if(sel.value!==cur)sel.value='';pcDraw()}
 /* Le lien/QR transporte aussi la liste des classes (noms de classes seulement, aucune donnée d'élève) : l'élève choisit sa classe dans un menu.
    Pour une classe ou un groupe choisi, seules les classes concernées sont transmises. */
-const pcListe=()=>{const v=$('#pcs').value,E=!v?L:v.startsWith('g:')?L.filter(e=>GL(e).includes(pcNom(v))):L.filter(e=>e.classe===v);
+const KQC='EPS_QR_INCLURE_CLASSES';
+const incClasses=()=>{try{return localStorage.getItem(KQC)!=='0'}catch(e){return true}};
+const pcTout=()=>{const v=$('#pcs').value,E=!v?L:v.startsWith('g:')?L.filter(e=>GL(e).includes(pcNom(v))):L.filter(e=>e.classe===v);
  const cl=[...new Set(E.map(e=>(e.classe||'').trim()).filter(Boolean))];if(v&&!v.startsWith('g:')&&!cl.length)cl.push(v);return cl.sort((x,y)=>x.localeCompare(y,'fr',{numeric:true}))};
+const pcListe=()=>incClasses()?pcTout():[];
 function pcUrl(){const v=$('#pcs').value,cl=pcListe();let u=PORTAIL_ELEVES;
  if(v){const p=new URLSearchParams();p.set(v.startsWith('g:')?'groupe':'classe',pcNom(v));p.set('apps',pcSel(v).join(','));u+='?'+p.toString().replace(/%2C/g,',')}
  return u+(cl.length?'#classes='+encodeURIComponent(cl.join('|')):'')}
-async function lienEleves(){return{url:pcUrl(),classes:pcListe()}}
+async function lienEleves(){return{url:pcUrl(),classes:pcListe(),total:pcTout().length,inclus:incClasses()}}
 function pcDraw(){const v=$('#pcs').value,box=$('#pca');$('#opb').href=pcUrl();
  if(!v){box.hidden=true;$('#pci').textContent='Choisissez une classe ou un groupe pour ne lui partager que certaines applis : le QR code et le lien deviennent ceux de cette classe.';return}
  if(!APPS_E.length){box.hidden=true;$('#pci').textContent='⚠ Catalogue des applis élèves indisponible (hors connexion ?) : réessayez plus tard.';return}
@@ -421,7 +424,7 @@ $('#pcs').onchange=pcDraw;
 $('#pct').onclick=()=>{const o=pcGet();o[$('#pcs').value]=APPS_E.map(a=>a.id);pcSet(o);pcDraw()};
 $('#pcn').onclick=()=>{const o=pcGet();o[$('#pcs').value]=[];pcSet(o);pcDraw()};
 const pcVide=()=>{const v=$('#pcs').value;if(v&&!pcSel(v).length){toast('⚠ Cochez au moins une appli pour « '+pcNom(v)+' »');return true}return false};
-async function copier(msg){const l=await lienEleves();try{await navigator.clipboard.writeText(l.url);msg.textContent='✅ Lien copié'+(l.classes.length?' (avec la liste des classes).':'.')}catch(e){msg.textContent='Copiez le lien affiché ci-dessus.'}}
+async function copier(msg){const l=await lienEleves();try{await navigator.clipboard.writeText(l.url);msg.textContent='✅ Lien copié'+(l.classes.length?' (avec la liste des classes).':' (sans liste de classes).')}catch(e){msg.textContent='Copiez le lien affiché ci-dessus.'}}
 $('#lkb').onclick=async()=>{if(pcVide())return;await $('#qrb').onclick();copier($('#qrmsg'))};
 $('#qrb').onclick=async()=>{if(pcVide())return;const l=await lienEleves(),v=$('#pcs').value;$('#qrmsg').textContent='';
  const trop=l.url.length>650;
@@ -431,9 +434,11 @@ $('#qrb').onclick=async()=>{if(pcVide())return;const l=await lienEleves(),v=$('#
  if(trop&&!v){$('#qrc').textContent='Liste de classes longue : une suite de QR défile automatiquement (l’élève utilise « 📷 Recevoir les classes de mon prof » sur le portail élève).';const go=()=>QRX.afficher({k:'CL',c:l.classes},{titre:'Classes pour les élèves',aide:'À scanner avec le bouton « Recevoir les classes de mon prof » du portail MesAppsEPS Élève.'});window.QRX?go():(()=>{const x=document.createElement('script');x.src='biblio-qr.js';x.onload=go;document.head.appendChild(x)})()}
  else if(v||l.classes.length)aff();else{const im=new Image();im.alt='QR code du portail MesAppsEPS Élève';im.src='icons/QRCode_MesAppsEPS_Eleve.png';im.onerror=aff;$('#qrc').replaceChildren(im)}
  $('#qru').textContent=l.url.length>160?l.url.split('#')[0]+'#classes=…':l.url;
- $('#qrcl').textContent=l.classes.length?'Classes incluses dans ce lien : '+l.classes.join(', ')+'. Les élèves choisiront leur classe dans cette liste (plus de classes créées par erreur). Après un changement de classes, partagez à nouveau ce lien ou ce QR.':'Aucune classe enregistrée pour l’instant : importez d’abord vos listes pour que les élèves puissent choisir leur classe.';
+ $('#qrcc').checked=l.inclus;$('#qrcl').textContent=l.classes.length?'Classes incluses dans ce lien : '+l.classes.join(', ')+'. Les élèves choisiront leur classe dans cette liste (plus de classes créées par erreur). Après un changement de classes, partagez à nouveau ce lien ou ce QR.':(!l.inclus&&l.total?'Lien neutre : la liste de vos '+l.total+' classe(s) n’est pas incluse. Les élèves saisiront leur classe à la main (ou utiliseront la liste d’un autre professeur).':'Aucune classe enregistrée pour l’instant : importez d’abord vos listes pour que les élèves puissent choisir leur classe.');
  $('#qrs').hidden=!navigator.share;$('#qrm').hidden=false};
 $('#qrl').onclick=()=>copier($('#qrmsg'));
+$('#qrcc').onchange=e=>{try{localStorage.setItem(KQC,e.target.checked?'1':'0')}catch(x){}$('#opb').href=pcUrl();$('#qrb').onclick()};
+$('#qrcc').onchange=e=>{try{localStorage.setItem(KQC,e.target.checked?'1':'0')}catch(x){}$('#qrb').onclick()};
 $('#qrs').onclick=async()=>{const l=await lienEleves();navigator.share({title:'MesAppsEPS Élève',url:l.url}).catch(()=>{})};
 const qrNom=()=>'QR_MesAppsEPS_Eleve'+($('#pcs').value?'_'+pcNom($('#pcs').value).replace(/[^\w-]+/g,'_'):'')+'.png';
 $('#qrd').onclick=async()=>{const l=await lienEleves();const c=qrCanvas(l.url,520);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=qrNom();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};

@@ -7,6 +7,13 @@
     ]
   },
   {
+    "v": "1.41.1",
+    "date": "2026-12-17",
+    "items": [
+      "Nouvelle case « Inclure la liste de mes classes dans le lien / QR » (portail élèves) : décochée, le lien et le QR sont neutres et peuvent être partagés avec des collègues sans dévoiler tes classes."
+    ]
+  },
+  {
     "v": "1.41.0",
     "date": "2026-12-17",
     "items": [
